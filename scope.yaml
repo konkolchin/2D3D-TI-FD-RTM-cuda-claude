@@ -28,7 +28,7 @@ delivery:
   third_party_compat_layers: false
 verification:
   mode: local
-  rental_budget: 0
+  rental_budget: 100
   allow_not_verified: []
 rights:
   licence: GPL-3.0
@@ -77,7 +77,7 @@ answered:
   delivery.upstream_pr: "K.V. Kolchin on 27 November 2026: no"
   delivery.third_party_compat_layers: "K.V. Kolchin on 27 November 2026: yes, AMD's own stack only"
   verification.mode: "K.V. Kolchin on 27 November 2026 named 172.19.141.14, which is this host, so mode is local"
-  verification.rental_budget: "K.V. Kolchin on 27 November 2026: yes, 0 USD"
+  verification.rental_budget: "K.V. Kolchin on 27 November 2026: yes, 0 USD; corrected on 30 November 2026 to 100 USD to match budgets.gpu_credits"
   verification.allow_not_verified: "K.V. Kolchin on 27 November 2026: yes, empty list, gfx1100 must be verified"
   rights.licence: "K.V. Kolchin on 27 November 2026: yes, GPL-3.0, the upstream LICENSE"
   rights.distribution_model: "K.V. Kolchin on 27 November 2026: uploaded on GitHub"
