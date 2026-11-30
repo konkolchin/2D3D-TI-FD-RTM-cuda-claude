@@ -6,7 +6,7 @@
 
 ## Confirmed
 
-- **data.sets: the values of the synthetic grids** (inputs/make_models.py).
+- **data.sets: the values of the synthetic grids** (adapters/make_models.py).
   K.V. Kolchin accepted synthetic grids on 30 November 2026 (answer "a"); the
   values are the agent's proposal:
   - velocity: four flat layers in z, 2000 / 2500 / 3000 / 3500 m/s at depth

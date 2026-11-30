@@ -49,8 +49,8 @@ same names as the 2-D grids above, but 201x201x201). The CPU path of the fork
 them. K.V. Kolchin chose (a): synthetic grids from a committed script.
 Values proposed by the agent, confirmed by K.V. Kolchin on 30 November 2026; see notes/scope-proposal.md.
 
-    python3.10 -I inputs/make_models.py inputs --2d        # committed below
-    python3.10 -I inputs/make_models.py work/models --3d   # ~300 MB, regenerated, not committed
+    python3.10 -I adapters/make_models.py inputs --2d        # committed below
+    python3.10 -I adapters/make_models.py work/models --3d   # ~300 MB, regenerated, not committed
 
 Two runs produced byte-identical files. Each files size equals the programs
 nx*nz(*ny)*4.

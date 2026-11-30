@@ -15,10 +15,10 @@ components:
     patches: patches/2d3d-ti-fd-rtm
 targets: [gfx1100]   # DEVELOPMENT card (Radeon RX 7900 XTX), see notes/development.md
 adapters:
-  test_runner: [python3.10, adapters/test_runner.py]
-  reference:   [python3.10, adapters/reference.py]
+  test_runner: [python3.10, adapters/test_runner.py, "{tree:2d3d-ti-fd-rtm}"]
+  reference:   [python3.10, adapters/reference.py, "{tree:2d3d-ti-fd-rtm}"]
   provenance:  [python3.10, adapters/provenance.py]
-  build:       [python3.10, adapters/build.py]
+  build:       [python3.10, adapters/build.py, "{tree:2d3d-ti-fd-rtm}"]
 layers:
   - id: L0
     title: host
