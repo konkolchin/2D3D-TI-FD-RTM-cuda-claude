@@ -1,0 +1,48 @@
+# command: make clean; make NVCC=/usr/local/cuda/bin/nvcc -k
+# cwd: /home/kvkol/2D3D-TI-FD-RTM-cuda-claude-nvidia
+# date_utc: 2026-11-30T15:52:32Z
+# host: kvkol-B650-AORUS-PRO-AX
+/usr/local/cuda/bin/nvcc -c -o Toa_gpu_2dtti_fd_1orderfunction.o Toa_gpu_2dtti_fd_1orderfunction.cu -Wno-deprecated-gpu-targets
+/usr/local/cuda/bin/nvcc -o tti2d_acousticFD Toa_gpu_2dtti_fd_1orderfunction.o -Wno-deprecated-gpu-targets
+/usr/local/cuda/bin/nvcc -c -o Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.o Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu -Wno-deprecated-gpu-targets
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu(795): warning #225-D: the format string ends before this argument
+        printf("%.2f (min)\n", ns, ((float)(is_t1-is_t0))/60.0/
+                                   ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu: In function ‘int main(int, char**)’:
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu:795:8: warning: format ‘%f’ expects argument of type ‘double’, but argument 2 has type ‘int’ [-Wformat=]
+  795 |       printf("%.2f (min)\n", ns, ((float)(is_t1-is_t0))/60.0/CLOCKS_PER_SEC);
+      |        ^~~~~~~~~~~~~~  ~~
+      |                        |
+      |                        int
+Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu:795:8: warning: too many arguments for format [-Wformat-extra-args]
+/usr/local/cuda/bin/nvcc -o tti2d_acousticRTM Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.o -Wno-deprecated-gpu-targets
+/usr/local/cuda/bin/nvcc -c -o Toa_gpu_2dtti_fd_elastic.o Toa_gpu_2dtti_fd_elastic.cu -Wno-deprecated-gpu-targets
+/usr/local/cuda/bin/nvcc -o tti2d_elasticFD Toa_gpu_2dtti_fd_elastic.o -Wno-deprecated-gpu-targets
+/usr/local/cuda/bin/nvcc -c -o Toa_gpu2DvtiFdRtmAdcigsLaplace.o Toa_gpu2DvtiFdRtmAdcigsLaplace.cu -Wno-deprecated-gpu-targets
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:52:28: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]
+   52 |         printf(ANSI_YELLOW "  [Warning]  "ANSI_RESET "%s",message);
+      |                            ^
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:58:26: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]
+   58 |         printf(ANSI_CYAN "     [Info]  "ANSI_RESET "%s", message);
+      |                          ^
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:64:27: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]
+   64 |         printf(ANSI_GREEN "  [Success]  "ANSI_RESET "%s", message);
+      |                           ^
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:52:28: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]
+   52 |         printf(ANSI_YELLOW "  [Warning]  "ANSI_RESET "%s",message);
+      |                            ^
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:58:26: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]
+   58 |         printf(ANSI_CYAN "     [Info]  "ANSI_RESET "%s", message);
+      |                          ^
+Toa_gpu2DvtiFdRtmAdcigsLaplace.cu:64:27: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]
+   64 |         printf(ANSI_GREEN "  [Success]  "ANSI_RESET "%s", message);
+      |                           ^
+/usr/local/cuda/bin/nvcc -o vti2d_FD_RTM Toa_gpu2DvtiFdRtmAdcigsLaplace.o -Wno-deprecated-gpu-targets
+/usr/local/cuda/bin/nvcc -c -o Toa_gpu_3dvti_fd_1orderfunciton.o Toa_gpu_3dvti_fd_1orderfunciton.cu -Wno-deprecated-gpu-targets
+/usr/local/cuda/bin/nvcc -o vti3Dfd Toa_gpu_3dvti_fd_1orderfunciton.o -Wno-deprecated-gpu-targets
+/usr/local/cuda/bin/nvcc -c -o Toa_gpu_3dvti_rtm_adcigs_1orderfunction.o Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu -Wno-deprecated-gpu-targets
+/usr/local/cuda/bin/nvcc -o vti3Drtm Toa_gpu_3dvti_rtm_adcigs_1orderfunction.o -Wno-deprecated-gpu-targets
+exit=0

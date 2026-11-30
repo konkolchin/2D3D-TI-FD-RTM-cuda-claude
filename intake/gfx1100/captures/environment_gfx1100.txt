@@ -1,0 +1,11 @@
+# command: uname -a; cat /opt/rocm/.info/version; hipcc --version; which nvcc
+# cwd: /home/amd
+# date_utc: 2026-11-30T15:52:59Z
+# host: amd-rx7900xtx
+Linux amd-rx7900xtx 6.8.0-138-generic #138~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Aug  7 13:43:15 UTC  x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+7.0.2
+HIP version: 7.0.51831-7c9236b16
+AMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.0.2 25385 0dda3adf56766e0aac0d03173ced3759e1ffecbc)
+Target: x86_64-unknown-linux-gnu
+nvcc: not on PATH

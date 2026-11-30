@@ -1,0 +1,16 @@
+{
+  "target": "gfx1100",
+  "decision": "barrier",
+  "f1_status": "PASS",
+  "observed_barrier": "The pinned upstream GPU code is CUDA only: six .cu files built by nvcc, with no HIP source and no HIP build target. On the AMD host the Makefile route cannot run (nvcc is absent), and no AMD route builds the pinned code. The GPU computation therefore cannot run on gfx1100 without a HIP port.",
+  "conditions": {
+    "installed": false,
+    "completed": false,
+    "gpu_kernels_executed": false,
+    "correct": false
+  },
+  "reasons": [
+    "false: installed, completed, gpu_kernels_executed, correct",
+    "barrier: The pinned upstream GPU code is CUDA only: six .cu files built by nvcc, with no HIP source and no HIP build target. On the AMD host the Makefile route cannot run (nvcc is absent), and no AMD route builds the pinned code. The GPU computation therefore cannot run on gfx1100 without a HIP port."
+  ]
+}

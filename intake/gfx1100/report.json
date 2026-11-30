@@ -1,0 +1,137 @@
+{
+  "target": "gfx1100",
+  "scenario": "vti2d_FD_RTM kind=1 (forward modelling) on the synthetic waxian VTI grids in inputs/, through the CUDA backend the pinned source uses; the target is the same computation on gfx1100 through HIP",
+  "source_revision": "8ff789ca8fb5acc08a672561722488077b50ae8a",
+  "environment": {
+    "gpu": "AMD Radeon RX 7900 XTX (gfx1100), development card, shared host",
+    "os": "Ubuntu 22.04.5 LTS",
+    "rocm": "7.0.2 (hipcc 7.0.51831)",
+    "nvcc_on_host": "not installed",
+    "reference_host": "kvkol-B650-AORUS-PRO-AX, RTX 4080, CUDA 13.2 (nvcc 13.2.86)"
+  },
+  "install_commands": [
+    {
+      "command": "make -k in a scratch clone at 8ff789c, Makefile route (nvcc)",
+      "exit_code": 2,
+      "capture": "intake/gfx1100/captures/build_upstream_make.txt",
+      "sha256": "c5d6f02c1bbf54e9e4de83dd3ceddc1ccc6750a30adbc9a43197608d1733c392"
+    }
+  ],
+  "run_command": [],
+  "gpu_provenance": [],
+  "correctness_result": [],
+  "evidence_artifacts": [
+    "intake/gfx1100/captures/nvidia_build_pin.txt",
+    "intake/gfx1100/captures/pin_tracked_files.txt",
+    "intake/gfx1100/captures/run_attempt.txt"
+  ],
+  "installed": false,
+  "completed": false,
+  "gpu_kernels_executed": false,
+  "correct": false,
+  "observed_barrier": "The pinned upstream GPU code is CUDA only: six .cu files built by nvcc, with no HIP source and no HIP build target. On the AMD host the Makefile route cannot run (nvcc is absent), and no AMD route builds the pinned code. The GPU computation therefore cannot run on gfx1100 without a HIP port.",
+  "barrier_evidence": [
+    {
+      "command": "make -k in a scratch clone at 8ff789c, Makefile route (nvcc)",
+      "exit_code": 2,
+      "capture": "intake/gfx1100/captures/build_upstream_make.txt",
+      "sha256": "c5d6f02c1bbf54e9e4de83dd3ceddc1ccc6750a30adbc9a43197608d1733c392"
+    },
+    {
+      "command": "make clean; make NVCC=/usr/local/cuda/bin/nvcc -k at 8ff789c on the reference host",
+      "exit_code": 0,
+      "capture": "intake/gfx1100/captures/nvidia_build_pin.txt",
+      "sha256": "ba494f0c4e5d8c6dfa58f01d7bfa464aa43ddaa500c336d771431e586635934c"
+    },
+    {
+      "command": "ls of the built programs in the scratch clone",
+      "exit_code": 2,
+      "capture": "intake/gfx1100/captures/run_attempt.txt",
+      "sha256": "2056dca3cb8c4682270b5363eab1d5d3a1f9de7aaf88129f9f80ae0f8f1c265e"
+    }
+  ],
+  "barrier_specific_to_amd": {
+    "value": true,
+    "reason": "The same pinned commit builds and runs on CUDA (RTX 4080 host). The obstacle is that the code has no AMD build path at all: no HIP source and no HIP target. A HIP port removes it, and no change to the platform does.",
+    "evidence": [
+      {
+        "command": "make clean; make NVCC=/usr/local/cuda/bin/nvcc -k at 8ff789c on the reference host",
+        "exit_code": 0,
+        "capture": "intake/gfx1100/captures/nvidia_build_pin.txt",
+        "sha256": "ba494f0c4e5d8c6dfa58f01d7bfa464aa43ddaa500c336d771431e586635934c"
+      },
+      {
+        "command": "cat Makefile; grep README for build routes",
+        "exit_code": 0,
+        "capture": "intake/gfx1100/captures/makefile_documented_route.txt",
+        "sha256": "c9ad6b6b2c0dfda43cfa0d400a6d55c95e51a41d4c659b1079927d126e78cc75"
+      }
+    ]
+  },
+  "alternatives_checked": [
+    {
+      "kind": "documented_gpu_extra",
+      "route": "the project's own GPU route: the Makefile's nvcc build",
+      "status": "checked",
+      "outcome": "the only documented GPU route is nvcc; it fails on the AMD host (no nvcc)",
+      "evidence": [
+        {
+          "command": "cat Makefile; grep README for build routes",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/makefile_documented_route.txt",
+          "sha256": "c9ad6b6b2c0dfda43cfa0d400a6d55c95e51a41d4c659b1079927d126e78cc75"
+        },
+        {
+          "command": "make -k in a scratch clone at 8ff789c, Makefile route (nvcc)",
+          "exit_code": 2,
+          "capture": "intake/gfx1100/captures/build_upstream_make.txt",
+          "sha256": "c5d6f02c1bbf54e9e4de83dd3ceddc1ccc6750a30adbc9a43197608d1733c392"
+        }
+      ]
+    },
+    {
+      "kind": "vendor_package",
+      "route": "AMD's package index for the GPU dependency the project uses",
+      "status": "not_applicable",
+      "outcome": "the only GPU dependency is CUDA (nvcc); AMD ships no package of this library or of CUDA. AMD's equivalent is HIP, which is a port, not a package.",
+      "evidence": [
+        {
+          "command": "cat Makefile; grep README for build routes",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/makefile_documented_route.txt",
+          "sha256": "c9ad6b6b2c0dfda43cfa0d400a6d55c95e51a41d4c659b1079927d126e78cc75"
+        }
+      ]
+    },
+    {
+      "kind": "vendor_container",
+      "route": "an AMD container that ships the library",
+      "status": "not_applicable",
+      "outcome": "the pinned tree has no container definition and publishes no image",
+      "evidence": [
+        {
+          "command": "git ls-files (tree at 8ff789c)",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/pin_tracked_files.txt",
+          "sha256": "d64a66b7eda7c9be1aa051e6f411a604f050c0ddb162005e685bcc6f620f2e85"
+        }
+      ]
+    },
+    {
+      "kind": "portable_layer",
+      "route": "a portable backend the project already supports",
+      "status": "not_applicable",
+      "outcome": "the pinned tree has no HIP, OpenCL, SYCL or CPU backend: only .cu sources",
+      "evidence": [
+        {
+          "command": "git ls-files (tree at 8ff789c)",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/pin_tracked_files.txt",
+          "sha256": "d64a66b7eda7c9be1aa051e6f411a604f050c0ddb162005e685bcc6f620f2e85"
+        }
+      ]
+    }
+  ],
+  "third_party_routes": [],
+  "skipped_tests": []
+}
