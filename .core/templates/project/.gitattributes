@@ -1,0 +1,5 @@
+# Git never converts line endings in an enablement project. pins_hash
+# (core.pins) hashes the bytes of pins.yaml, and refs/SHA256SUMS hashes the
+# bytes of the frozen reference: a checkout with core.autocrlf would change
+# those bytes and invalidate every evidence cell and the freeze itself.
+* -text

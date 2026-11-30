@@ -1,0 +1,19 @@
+# What the port is built from and checked with (core.pins). Every pin must be
+# immutable: a 40-hex commit, an exact version, an image by @sha256 digest.
+# Every value starts unset. The toolchain is recorded from this host, the
+# sources are yours to fill (the pinned commits of the library):
+#
+#     python3.10 -I .core/bin/aec core.pins observe
+#     python3.10 -I .core/bin/aec core.pins
+schema_version: pins.v1
+sources:            # one entry per component of project.yaml
+  {{name}}:
+    repo: null      # the upstream repository URL or path
+    sha: null       # the pinned commit, 40 hex digits, quoted
+toolchain:          # the versions observed on the host the gates run on
+  python:
+    version: null
+  jsonschema:
+    version: null
+  yaml:
+    version: null

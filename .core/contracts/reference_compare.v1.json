@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "reference_compare.v1 -- a result compared with the frozen reference",
+  "description": "Written by `reference compare` to the path given by --out. The adapter reports each metric and its own `ok`; the core decides. Green iff the list is non-empty, every metric is ok, and the core's own recomputation agrees: |measured - reference| <= tolerance for kind abs, <= tolerance * |reference| for kind rel. A metric claiming ok while its numbers are outside tolerance is red. Metric names are unique. Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "metrics"],
+  "properties": {
+    "schema_version": {"const": "reference_compare.v1"},
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "measured", "reference", "tolerance", "kind", "ok"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "measured": {"type": "number"},
+          "reference": {"type": "number"},
+          "tolerance": {"type": "number", "minimum": 0},
+          "kind": {"enum": ["abs", "rel"]},
+          "ok": {"type": "boolean", "description": "the adapter's own judgement; never trusted alone"}
+        }
+      }
+    }
+  }
+}

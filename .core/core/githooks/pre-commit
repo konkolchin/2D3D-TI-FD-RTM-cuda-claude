@@ -1,0 +1,60 @@
+#!/bin/sh
+# pre-commit -- the core's git tripwire (task A6). A plain executable that git runs:
+# it needs no agent and no agent hook. See core/tripwire.py.
+#
+# It never runs code from the working tree. The pinned core is exported into
+# a fresh temporary directory -- from HEAD once HEAD holds .core/, from the
+# index for the project's first commit -- and core/tripwire.py runs from
+# there, with python3.10 -I (no PYTHONPATH, no user site, no script directory)
+# and -B (no bytecode written): no file planted under .core/, ignored or not,
+# and no staged edit of the pinned core can run in its place.
+# Git reads the objects themselves: no replacement objects, and nothing in the
+# environment that points the object store elsewhere (core/gitenv.py does the
+# same for every guarded call made from Python).
+GIT_NO_REPLACE_OBJECTS=1
+export GIT_NO_REPLACE_OBJECTS
+unset GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_GRAFT_FILE GIT_REPLACE_REF_BASE \
+    GIT_COMMON_DIR GIT_NAMESPACE
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+refuse() {
+    echo "pre-commit: REFUSED -- $1" >&2
+    exit 1
+}
+if git cat-file -e HEAD:.core 2>/dev/null; then
+    source=HEAD
+else
+    source=$(git write-tree) || refuse "the index cannot be written as a tree (unresolved conflicts?)"
+fi
+git cat-file -e "$source:.core/core/tripwire.py" 2>/dev/null \
+    || refuse "no pinned core at $root/.core (a project is created with core.init_project)"
+# An edit or a planted file under .core/ is refused as well: the gates import
+# the pinned core from the working tree, and what they run is what a reviewer sees.
+if git status --porcelain --untracked-files=all -- .core | grep -q '^.[^ ]'; then
+    refuse ".core/ has unstaged or untracked changes; the pinned core runs only as committed"
+fi
+work=$(mktemp -d) || exit 1
+if ! git archive --format=tar "$source" .core | tar -x -C "$work"; then
+    rm -rf "$work"
+    refuse "the pinned core could not be exported from $source"
+fi
+# What was exported holds plain sources only: no link, and no compiled code
+# (bytecode or an extension module) that could run in place of a source.
+if [ -n "$(find "$work" -type l -o -name '__pycache__' -o -name '*.pyc' -o -name '*.so' | head -n 1)" ]; then
+    rm -rf "$work"
+    refuse "the pinned core in $source holds a link or compiled code (__pycache__/, .pyc or .so); only sources are pinned"
+fi
+# The export is the committed tree, file for file: an attribute (export-ignore,
+# export-subst) cannot drop or rewrite a file of the pinned core on the way out.
+committed=$(git ls-tree -r "$source" -- .core | wc -l)
+exported=$(find "$work/.core" -type f | wc -l)
+if [ "$committed" != "$exported" ] || git ls-tree -r "$source" -- .core | while read -r mode type oid path; do
+        [ "$type" = blob ] && [ "$(git hash-object --no-filters "$work/$path")" = "$oid" ] || { echo differs; break; }
+    done | grep -q differs; then
+    rm -rf "$work"
+    refuse "the exported pinned core differs from the committed tree in $source (a .gitattributes export rule?)"
+fi
+python3.10 -I -B "$work/.core/core/tripwire.py" pre-commit --root "$root" "$@"
+status=$?
+rm -rf "$work"
+exit $status

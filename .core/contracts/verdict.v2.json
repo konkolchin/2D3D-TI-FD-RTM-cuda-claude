@@ -1,0 +1,593 @@
+{
+  "$id": "contracts/verdict.v2.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Verdict v2",
+  "description": "The gate x target verdict that core.verdict renders from evidence v2 artifacts. A cell is green, red, not_verified or not_applicable; not_verified is never green. The verdict reads only gate, target, class, status and recipe_hash of each artifact, so the same evidence yields the same verdict on any host.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "verdict",
+    "recipe_hash",
+    "cells",
+    "failures",
+    "not_verified",
+    "unverified_targets",
+    "rejected",
+    "skipped",
+    "quarantined",
+    "measurements",
+    "allowance",
+    "budgets",
+    "stale_against_freeze",
+    "freeze"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "verdict.v2"
+    },
+    "verdict": {
+      "description": "pass: every required cell green. pass_partial: no red, every non-green required cell is not_verified on an allowed target, and at least one target has every required cell green. incomplete: no red, otherwise. fail: a required cell is red.",
+      "type": "string",
+      "enum": [
+        "pass",
+        "pass_partial",
+        "incomplete",
+        "fail"
+      ]
+    },
+    "recipe_hash": {
+      "description": "The current recipe_hash the artifacts were judged against.",
+      "type": "string",
+      "minLength": 1
+    },
+    "cells": {
+      "description": "gate id -> cell name -> state. A common gate has the one cell 'common'; a per-target gate has one cell per target.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": {
+          "type": "string",
+          "enum": [
+            "green",
+            "red",
+            "not_verified",
+            "not_applicable"
+          ]
+        }
+      }
+    },
+    "failures": {
+      "description": "Each red artifact of a required cell.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gate",
+          "target",
+          "status",
+          "class"
+        ],
+        "properties": {
+          "gate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "not_verified": {
+      "description": "Each required cell with no current artifact that counts, and why: none exists, its recipe_hash is stale, or it only reports status skipped.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gate",
+          "target",
+          "reason"
+        ],
+        "properties": {
+          "gate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "no artifact",
+                  "stale recipe_hash",
+                  "skipped",
+                  "stale against the freeze",
+                  "no run block: the artifact does not record under which core, budgets, profile and freeze state it was produced",
+                  "test surface changed: a human decides",
+                  "produced under another core than the pinned one (core.lock): run the gate again",
+                  "produced under another freeze than the current one: run the gate again",
+                  "CPU-only run: the device cells are not verified",
+                  "produced in a scratch copy of this project",
+                  "path-only: the delivery passed without the sandbox, the project stayed readable"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^changed since freeze: [A-Za-z0-9_.]+(, [A-Za-z0-9_.]+)*$",
+                "description": "a protected name (core.frozen.protected) differs from the freeze: not verified until a new freeze"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "unverified_targets": {
+      "description": "The targets (never 'common') that hold a not_verified required cell.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rejected": {
+      "description": "Artifacts not counted: invalid evidence v2, a target the project does not list, a gate it does not declare, or a scope mismatch.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "skipped": {
+      "description": "gate/target cells whose current artifact only reports status skipped. A skip shows nothing: such a cell is not_verified (required) or not_applicable, never green.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "quarantined": {
+      "description": "gate/target cells that are green through a failure of class known_gap matching an unexpired entry of the quarantine the caller passed (the project's known-gaps record). Without such an entry a known_gap failure is red.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "measurements": {
+      "description": "gate/target -> payload.measurements of a current artifact. Reported, never a pass/fail bar.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "allowance": {
+      "description": "The targets whose not_verified cells may still give pass_partial, and where that answer came from (the CLI reads scope.yaml verification.allow_not_verified; it never takes the allowance from its arguments).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targets",
+        "source"
+      ],
+      "properties": {
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence_dir": {
+      "description": "The directory the CLI read: always <project root>/evidence, resolved. Written by the CLI; render_verdict, which is given artifacts and reads no directory, leaves it out.",
+      "type": "string",
+      "minLength": 1
+    },
+    "budgets": {
+      "description": "payload.budgets_hash at freeze (the reference_freeze pass artifact) and in each cell's deciding artifact. changed_since_freeze lists cells under another hash than at freeze: a visible change, never red. not_recorded lists cells whose artifact has no budgets_hash.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at_freeze",
+        "seen",
+        "not_recorded",
+        "changed_since_freeze"
+      ],
+      "properties": {
+        "at_freeze": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seen": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "not_recorded": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "changed_since_freeze": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "stale_against_freeze": {
+      "description": "reference/<target> cells whose artifact does not name the frozen refs hash (payload.sums_sha256 equal to the reference_freeze artifact's): not_verified, never green.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "freeze": {
+      "description": "Whether core.frozen.assert_frozen was run over the project (the CLI always runs it) and the problems it named. Any problem makes the reference_freeze cell red.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checked",
+        "problems"
+      ],
+      "properties": {
+        "checked": {
+          "type": "boolean"
+        },
+        "problems": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "lineage": {
+          "description": "Which freeze held (present when it held): generation 1 for the first; for a re-freeze the person decided (core.frozen approve-refreeze, then freeze --refreeze), its generation, the refs_commit it supersedes, decided_by (self-declared), at and the reason.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "generation"
+          ],
+          "properties": {
+            "generation": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "supersedes": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "decided_by": {
+              "type": "string",
+              "minLength": 1
+            },
+            "at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "approved_surface_changes": {
+      "description": "Green cells whose gate passed only because a human approved one exact change to the test surface (the weakening gate's payload.approved). decided_by in the decision log is self-declared. Optional in the schema so that verdicts recorded before it stay valid; render_verdict always emits it.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cell", "by", "at", "surface_sha256", "line"],
+        "properties": {
+          "cell": {"type": "string", "minLength": 1},
+          "by": {"type": "string", "minLength": 1},
+          "at": {"type": "string", "minLength": 1},
+          "surface_sha256": {"type": "string", "minLength": 1},
+          "line": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "anchors": {
+      "description": "What the allowances and targets rest on. Freeze values come from the freeze artifact's payload top level; each gate artifact's facts come from payload.run only. `changed_since_freeze` is the CLI's current core.frozen.changed_since_freeze split by core.frozen.protected; `cells_not_verified_by_change` names the cells a protected change leaves not_verified (never red). `changes` are the headline lines. Optional in the schema so that verdicts recorded before it stay valid; render_verdict always emits it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "target_profiles",
+        "targets_dir",
+        "changed_since_freeze",
+        "cells_not_verified_by_change",
+        "changes",
+        "cells_profile_differs_from_freeze",
+        "core_copy",
+        "core_copy_not_recorded",
+        "written_before_common_block",
+        "scratch_cells"
+      ],
+      "properties": {
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at_freeze",
+            "now"
+          ],
+          "properties": {
+            "at_freeze": {
+              "type": "string",
+              "minLength": 1
+            },
+            "now": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "target_profiles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "at_freeze",
+              "now",
+              "core_own"
+            ],
+            "properties": {
+              "at_freeze": {
+                "type": "string"
+              },
+              "now": {
+                "type": "string"
+              },
+              "core_own": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "targets_dir": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at_freeze",
+            "now"
+          ],
+          "properties": {
+            "at_freeze": {
+              "type": "string",
+              "minLength": 1
+            },
+            "now": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cells_profile_differs_from_freeze": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "core_copy": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "core_copy_not_recorded": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "changed_since_freeze": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "computed",
+            "protected",
+            "visible"
+          ],
+          "properties": {
+            "computed": {
+              "type": "boolean"
+            },
+            "protected": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "visible": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "cells_not_verified_by_change": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "written_before_common_block": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "scratch_cells": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "autonomy": {
+      "description": "Written by the CLI, reported, never a cell: how many controller runs over this recipe used each mode (evidence/autonomy_runs.jsonl), and the human's switch now (core.autonomy).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runs", "switch", "llm_spend"],
+      "properties": {
+        "runs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "auto": {"type": "integer", "minimum": 1},
+            "hitl": {"type": "integer", "minimum": 1}
+          }
+        },
+        "switch": {"type": "string", "minLength": 1},
+        "llm_spend": {"type": "string", "minLength": 1}
+      }
+    },
+    "scratch_of": {
+      "description": "Written by the CLI: the outer project when the judged project is a scratch project under its work/ (a copy the pipeline made, e.g. a selftest clone), else null. A scratch project's verdict is not the outer project's verdict.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "origin": {
+      "description": "Where the cells were produced (owner's decision of 2026-11-18), from captured device facts only, compared with the declared target profile's arch: target, development or unknown. Never changes a cell; the CLI exits 0 only for target, 5 (a working claim) otherwise. Optional in the schema so that verdicts recorded before it stay valid; render_verdict always emits it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "declared",
+        "observed",
+        "devices",
+        "cells_off_target",
+        "cells_unobserved",
+        "limit"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "target",
+            "development_target",
+            "development",
+            "unknown"
+          ]
+        },
+        "declared": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "observed": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "devices": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "cells_off_target": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cells_unobserved": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limit": {
+          "type": "string"
+        },
+        "roles": {
+          "description": "Each target's role from its profile (role: development | acceptance; none is acceptance). development_target: every green cell on a development target, on its declared arch - a working claim, exit 5.",
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "development",
+              "acceptance"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

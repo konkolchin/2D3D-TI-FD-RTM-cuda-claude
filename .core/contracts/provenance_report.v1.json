@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "provenance_report.v1 -- what proves the computation ran on the GPU",
+  "description": "Written by `provenance collect` to the path given by --out. The adapter declares its markers and whether each was observed; the provenance gate (amd/provenance) decides, together with telemetry the core samples itself. Marker names are unique. Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "executed_on_gpu", "device_uuid", "backend", "markers"],
+  "properties": {
+    "schema_version": {"const": "provenance_report.v1"},
+    "executed_on_gpu": {"type": "boolean", "description": "the adapter's claim; necessary, never sufficient"},
+    "device_uuid": {"type": ["string", "null"], "description": "UUID of the device the computation ran on, as the runtime reports it; null when unknown"},
+    "backend": {"type": "string", "minLength": 1, "description": "the backend the library was told to use, chosen explicitly"},
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "required", "observed", "evidence"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"},
+          "observed": {"type": "boolean"},
+          "evidence": {"type": "string", "description": "where the observation is: a log line, a file under the run directory"}
+        }
+      }
+    }
+  }
+}

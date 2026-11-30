@@ -1,0 +1,159 @@
+# The gate registry: from a gate id in project.yaml to the entry point that
+# evaluates it. Read by core/loop/gates.py and validated by gates.schema.json.
+# The contract every entry point follows is in README.md, "Gate entry points".
+#
+#   kind         entry_point -- the module is the gate;
+#                adapter     -- the core's generic gate runs the named project
+#                               adapter and judges its document
+#   module       the Python module run as `<interpreter> -m <module>`, found
+#                under the core root; null while the gate is not built yet
+#   scope        common | per_target; a project must declare the same
+#   supplied_by  the plan task that builds the entry point
+#   touches_device  always | adapter | never -- does running the gate execute
+#                anything that may open the GPU? `always`: the gate itself
+#                does (preflight); `adapter`: it runs the project's code (its
+#                adapters), which for a GPU library may -- treated as `always`
+#                unless the run is CPU-only (under cpu_only_env); `never`: it
+#                only reads files. On a shared machine the controller stops
+#                before the first gate that touches the device unless the
+#                human has just said yes (--gpu-approved).
+#
+# A project gate with no entry here, an entry with no module, or a module not
+# found under the core root stops the controller before anything runs, naming
+# the gate and the task that supplies it.
+schema_version: gates.v1
+
+# Target-layer functions the core calls without naming their module, loaded by
+# core.providers.provider(name); absent module or function -> None.
+providers:
+  host_probe:
+    module: amd.host_profile
+    function: probe_gpus
+  # The environment a CPU-only adapter call runs with, so it never opens the
+  # GPU device (contracts/README.md, "CPU-only runs"); absent -> nothing added.
+  cpu_only_env:
+    module: amd.host_profile
+    function: cpu_only_env
+  # The environment that masks a common gate's process tree to exactly one card, by its
+  # UUID (core.loop.gpu_series.common_mask_env); absent -> a common device gate is refused.
+  device_mask_env:
+    module: amd.host_profile
+    function: mask_env
+  # The bench (A15): the target's device, and the processes holding the card.
+  device_identity:
+    module: amd.bench_device
+    function: device_identity
+  device_holders:
+    module: amd.bench_device
+    function: device_holders
+  # Whether a string has the form of one device UUID (core.loop.gpu_series approve checks the
+  # --device-uuid a human types); absent -> no series can be approved by the command line.
+  device_uuid_form:
+    module: amd.host_profile
+    function: device_uuid_form
+  repeat_provenance:
+    module: amd.bench_device
+    function: repeat_provenance
+  # The only arches a target profile may name as role: acceptance (core.project.target_roles):
+  # the AMD Instinct ones, held by the core; absent -> no target can be an acceptance target.
+  acceptance_arches:
+    module: amd.instinct
+    function: acceptance_arches
+  # The ROCm and hipcc versions, from versions alone (core.pins observe looks it up by name).
+  toolchain_probe:
+    module: amd.toolchain
+    function: toolchain_probe
+  # What the build jail binds read-only for a build, and the PATH entries first (core.loop.build_jail).
+  build_toolchain:
+    module: amd.toolchain
+    function: build_toolchain
+  # What the isolated delivery run binds for the target's one card, under the person's GPU
+  # approval only (core.deliver.gpu_binds): its UUID, the device nodes, the read-only sysfs;
+  # absent -> a GPU-approved delivery_isolated is refused, nothing run.
+  delivery_device:
+    module: amd.delivery_device
+    function: delivery_device
+
+gates:
+  preflight:
+    kind: entry_point
+    module: amd.preflight
+    scope: per_target
+    supplied_by: B3b
+    touches_device: always
+  reference_freeze:
+    kind: entry_point
+    module: core.frozen
+    scope: common
+    supplied_by: A6c
+    touches_device: never
+  weakening:
+    kind: entry_point
+    module: core.weakening.run
+    scope: common
+    supplied_by: A6c
+    touches_device: never
+  selftest:
+    kind: entry_point
+    module: core.selftest
+    scope: common
+    supplied_by: A9
+    touches_device: adapter
+  # The build (row L1): the project's build adapter on the materialised tree, a red build
+  # classified by the build pack (core/classify/packs/build.yaml), so a compile error in the ported
+  # code is a patch request. `never` is made true, not asked for: the adapter runs in the build
+  # jail (core.loop.build_jail: no device node, no /sys, no network, the CPU-only masks).
+  build:
+    kind: adapter
+    module: core.loop.adapter_gate
+    adapter: build
+    scope: per_target
+    supplied_by: A7b
+    touches_device: never
+  tests:
+    kind: adapter
+    module: core.loop.adapter_gate
+    adapter: test_runner
+    scope: per_target
+    supplied_by: A7b
+    touches_device: adapter
+  reference:
+    kind: adapter
+    module: core.loop.adapter_gate
+    adapter: reference
+    scope: per_target
+    supplied_by: A7b
+    touches_device: adapter
+  provenance:
+    kind: entry_point
+    module: amd.provenance
+    scope: per_target
+    supplied_by: B3a
+    touches_device: never
+  delivery_structure:
+    kind: entry_point
+    module: core.deliver
+    scope: common
+    supplied_by: A10
+    touches_device: never
+  delivery_isolated:
+    kind: entry_point
+    module: core.deliver
+    scope: per_target
+    supplied_by: A10
+    touches_device: adapter
+  bench:
+    kind: entry_point
+    module: core.bench
+    scope: per_target
+    supplied_by: A15
+    touches_device: adapter
+  # The CPU reference's timing (the PoC's comparison 1): the CPU path, under the stack's
+  # cpu_only_env. It runs the project's adapter, which could open the card, so it is `adapter`:
+  # the device is hidden from it by environment only (core/jail will hide it by construction).
+  bench_cpu_reference:
+    kind: entry_point
+    module: core.bench
+    scope: per_target
+    supplied_by: A15
+    touches_device: adapter

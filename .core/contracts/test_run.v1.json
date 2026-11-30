@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "test_run.v1 -- one normalised run of a library's test suite",
+  "description": "Written by the test_runner adapter to the path given by --out. The core decides green from it: at least one test executed, at least one passed, none failed or errored in any repeat. Beyond this shape the core checks that `executed` equals the number of tests whose outcome is passed, failed or error, that test ids are unique, and that repeats_failed never exceeds repeats; a document failing those is invalid, not red. Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "runner_kind", "executed", "repeats", "tests"],
+  "properties": {
+    "schema_version": {"const": "test_run.v1"},
+    "runner_kind": {"enum": ["pytest", "gtest", "none"], "description": "the classifier's rule pack for this test framework (core/classify/packs, the test packs: core.classify.run.TEST_PACKS); none: no pack fits, so no red test can be classified and every red run escalates to the human (reason_code no_rule_pack)"},
+    "executed": {"type": "integer", "minimum": 0, "description": "number of tests that actually ran (outcome passed, failed or error); skipped tests do not count"},
+    "repeats": {"type": "integer", "minimum": 1, "description": "how many times the suite was run (the --repeat N; 1 without it)"},
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "outcome", "message", "repeats_failed"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "description": "the runner's own test id, the string that selects this test alone"},
+          "outcome": {"enum": ["passed", "failed", "skipped", "error"]},
+          "message": {"type": "string", "description": "failure or error text, the assertion line included; empty for a passing test"},
+          "repeats_failed": {"type": "integer", "minimum": 0, "description": "in how many of the repeats this test failed; 0 < repeats_failed < repeats is a flaky test"}
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "lines that belong to no single test: collection errors, import errors, backend-selection errors. The classifier reads them, notably when nothing executed."
+    }
+  }
+}

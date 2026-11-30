@@ -1,0 +1,223 @@
+# Classifier pack for BUILD failures. DETERMINISTIC -- no LLM in the path.
+# First match wins; an unmatched case is `unclassified` and blocks.
+#
+# The split is one question -- CAN A PATCH FIX IT?
+#   env   the toolchain, the disk, the permissions, the memory. A patch cannot
+#         create a compiler or free a disk, and routing an env failure to the
+#         agent yields a patch that cannot help and an identical failure next
+#         iteration, one file heavier in the series.
+#   port  the sources or the build system are wrong for this platform: flags,
+#         include paths, link order, shims, compiler strictness -- what
+#         patches/<component>/ exists to fix.
+#
+# ENV COMES FIRST, deliberately: several env failures also print text a port
+# rule would match (a missing tool prints "Error 127" from a make rule that
+# names the target; an out-of-memory compile surfaces as a compiler error).
+#
+# Every pattern was captured from a real failure; the captures are under
+# tests/fixtures/classify/captured-milvus/ and must keep their labels. The
+# rules are the source pipeline's build rules at 80890ef, moved as data.
+# The HIP rules (row L1) were captured with hipcc from ROCm 7.0.2 in the build
+# gate's sandbox, compile and link only: tests/fixtures/classify/captured-hip/.
+# They come before the generic port rules, which match the same text with a
+# reason that tells the agent less.
+
+schema_version: classify.v1
+rules:
+
+  # The build could not write or execute: permissions, not sources.
+  - id: env-build-permission-denied
+    class: env
+    reason: build-permission-denied
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - Permission denied
+      - Operation not permitted
+
+  # 127 is the shell's "command not found"; in a make log it reads like a
+  # compile error and is a missing tool.
+  - id: env-build-toolchain-missing
+    class: env
+    reason: build-toolchain-missing
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - Error 127
+      - command not found
+      - 'not found\b.*: No such file or directory$'
+
+  # Memory or disk ran out: no patch frees either.
+  - id: env-build-resource-exhausted
+    class: env
+    reason: build-resource-exhausted
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - std::bad_alloc
+      - No space left on device
+      - Cannot allocate memory
+      - virtual memory exhausted
+
+  # The compiler's ROCm device library (the bitcode every device compile links)
+  # is not where the toolchain looks: an installation fault, not the sources.
+  - id: env-build-rocm-device-library-missing
+    class: env
+    reason: build-rocm-device-library-missing
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - cannot find ROCm device library
+
+  # A result that disagrees across the repeats is flaky -- unless an env rule
+  # above found a deterministic cause in the log (audit M6: a cause beats a flip).
+  # The LIMIT, stated: a build step's own output can contain an env-looking
+  # line, and there is no per-test block to strip from a build log. Either
+  # outcome goes to a human; neither is green, neither is a patch.
+  - id: flaky-unstable
+    class: flaky
+    reason: unstable
+    when:
+      outcomes_mixed: true
+
+  # Nothing failed -> nothing to classify.
+  - id: pass-clean
+    class: pass
+    reason: clean
+    when:
+      status: passed
+
+  # A device compile given no --offload-arch. The build gate's sandbox answers
+  # hipcc's device enumeration with the sentinel gfx9999 (core.loop.build_jail
+  # SENTINEL), so such a compile fails here instead of guessing the build host's
+  # card. The fix is the build's: pass --offload-arch=<the target profile's
+  # arch> (its `arch` field), in the build files a patch carries or in the
+  # adapter that calls them.
+  - id: port-build-offload-arch-missing
+    class: port
+    reason: build-offload-arch-missing
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - "invalid target ID 'gfx9999'"
+
+  # An --offload-arch that names no AMD processor, an NVIDIA one left by the port
+  # (sm_50, compute_70) the common case.
+  - id: port-build-offload-arch-invalid
+    class: port
+    reason: build-offload-arch-invalid
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - "invalid target ID '"
+
+  # hipify left a CUDA header in place: the HIP one replaces it.
+  - id: port-build-hipify-leftover-cuda-header
+    class: port
+    reason: build-hipify-leftover-cuda-header
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - "'(cuda|cufft|cublas|curand|cusparse|cusolver|cub|thrust/system/cuda)[^']*' file not found"
+
+  # A CUDA name hipify did not map (an API call, a type, an enum value).
+  - id: port-build-hipify-leftover-cuda-name
+    class: port
+    reason: build-hipify-leftover-cuda-name
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - "(use of undeclared identifier|unknown type name|no type named|no member named) '(cuda|cufft|cublas|curand|cusparse|cusolver|cub::)"
+
+  # Device code calls a host function: it needs __device__ (or __host__ __device__).
+  - id: port-build-host-function-in-device-code
+    class: port
+    reason: build-host-function-in-device-code
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - call to __host__ function from __(global|device)__ function
+      - reference to __host__ function
+
+  # A HIP math library's symbol unresolved at link time: the build does not link
+  # it (-lhipfft, -lhipblas, ...).
+  - id: port-build-hip-library-not-linked
+    class: port
+    reason: build-hip-library-not-linked
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - "undefined (symbol: |reference to .)(hipfft|hipblas|hiprand|hipsparse|hipsolver|rocfft|rocblas|rocrand|rocsparse|rocsolver)"
+
+  # A dependency graph that cannot be satisfied is fixed by a patch to the
+  # recipe: the packages exist, the constraints disagree.
+  - id: port-build-dependency-conflict
+    class: port
+    reason: build-dependency-conflict
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - 'Conflict in '
+      - not satisfiable
+      - 'requires .* while .* requires '
+
+  # GCC prints typographic quotes around the option, so the pattern uses `.`
+  # where a quote would be: an ASCII quote matches nothing on a real log.
+  - id: port-build-unknown-compiler-flag
+    class: port
+    reason: build-unknown-compiler-flag
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - unrecognized command.line option
+      - 'unknown argument: '
+      - "unknown argument '"
+      - unsupported option
+
+  # Link order, a missing shim, a library not linked: patches fix these.
+  - id: port-build-unresolved-symbol
+    class: port
+    reason: build-unresolved-symbol
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - undefined reference to
+      - 'undefined symbol: '
+      - cannot find -l
+
+  # An include path or a platform header the sources assume.
+  - id: port-build-missing-include
+    class: port
+    reason: build-missing-include
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - 'fatal error: .*: No such file or directory'
+      - file not found\b
+
+  # The sources do not compile for this platform's compiler.
+  - id: port-build-source-incompatible
+    class: port
+    reason: build-source-incompatible
+    when:
+      phase: build
+      status: failed
+      log_matches:
+      - 'error: a template argument list is expected'
+      - use of undeclared identifier
+      - no member named
+      - no matching function for call

@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "gates.v1 -- the gate registry (contracts/gates.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "gates"],
+  "properties": {
+    "schema_version": {"const": "gates.v1"},
+    "providers": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["module", "function"],
+        "properties": {
+          "module": {"type": "string", "pattern": "^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)*$"},
+          "function": {"type": "string", "pattern": "^[a-z_][a-z0-9_]*$"}
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "module", "scope", "supplied_by", "touches_device"],
+        "properties": {
+          "kind": {"enum": ["entry_point", "adapter"]},
+          "module": {
+            "oneOf": [
+              {"type": "null"},
+              {"type": "string", "pattern": "^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)*$"}
+            ]
+          },
+          "adapter": {"enum": ["test_runner", "reference", "provenance", "build"]},
+          "scope": {"enum": ["common", "per_target"]},
+          "supplied_by": {"type": "string", "pattern": "^[A-D][0-9]+[a-z]?$"},
+          "touches_device": {"enum": ["always", "adapter", "never"]}
+        },
+        "if": {"properties": {"kind": {"const": "adapter"}}},
+        "then": {"required": ["adapter"]},
+        "else": {"not": {"required": ["adapter"]}}
+      }
+    }
+  }
+}

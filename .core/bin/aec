@@ -1,0 +1,219 @@
+#!/usr/bin/env python3.10
+"""The core's one launcher: run a module of THIS core, and nothing else.
+
+    python3.10 -I <core>/bin/aec MODULE [ARGS...]
+
+`python3.10 -m core.X` run from a project directory puts the cwd first on
+sys.path (and PYTHONPATH before the standard library), so a `core/` package or
+a `yaml.py` in the project would replace the core or its dependencies. Under
+-I the interpreter ignores PYTHONPATH and every PYTHON* variable, the user's
+site-packages, the cwd and this script's own directory.
+
+The launcher then, in this order, and refuses with exit 2 naming the file at
+the first thing that does not hold:
+
+  1. runs only under -I, and only a MODULE that is a dotted name in the core's
+     own packages `core` or `amd`;
+  2. refuses a core root (<core>/bin/..) holding a top-level module or
+     package the core does not ship: a `*.py`, `*.pth` or extension module,
+     a package other than `core` and `amd`, or a directory named after a
+     dependency. In a project the root is `.core/`, which the agent can
+     write, and a planted `yaml.py` or `sitecustomize.py` must not run;
+  3. refuses an interpreter path holding a `core` or `amd` of its own (a
+     package in site-packages would otherwise be the one a reader thinks ran);
+  4. does NOT put the core root on sys.path: a finder placed first on
+     sys.meta_path resolves exactly `core` and `amd` (and their submodules)
+     from the root, so nothing else in the root -- a namespace directory, a
+     stray module -- is importable at all;
+  5. checks where the dependencies resolve: never under the root, never
+     under the project;
+  6. refuses an interpreter whose executable or prefix lies inside the
+     project (a project venv: AEC_PYTHON or PATH may pick it). The project is
+     the one core.paths finds (AEC_PROJECT_ROOT, else above the cwd) and, for
+     a pinned copy, the directory holding `.core/` -- so a gate that gets the
+     project only as --root, from another cwd, is covered;
+  7. runs MODULE as __main__. Nothing extra is printed.
+
+What the interpreter checks cannot do: under -I, a venv's `.pth` files and a
+`sitecustomize` in its site-packages still run when the interpreter starts,
+before the first line of this file, so a hostile interpreter can defeat every
+later check. The refusal catches a mistaken interpreter, not a malicious one;
+what makes a malicious one visible is the record in every artifact.
+
+The interpreter that ran is recorded, not chosen: core.launch.interpreter()
+(executable, version, prefix) goes into the host_fingerprint of every
+evidence artifact.
+
+What it does not do: prove that a project's `.core/` is the commit named in
+core.lock. That is the gate preamble's check (task A6c); the launcher does
+not replace it.
+
+The project is never found through the import path: a module takes it as an
+argument or resolves it with core.paths (AEC_PROJECT_ROOT, else the nearest
+project.yaml above the cwd). A child process of the core is started the same
+way: core.launch.argv(module, *args).
+
+Dependencies (jsonschema, pyyaml) must be importable under -I: installed in
+the interpreter's own site-packages (system packages, or a venv outside the
+project), not in the user's site directory.
+"""
+import importlib.machinery
+import importlib.util
+import os
+import re
+import runpy
+import sys
+
+# The core never writes bytecode, and never reads it from the core root (_CoreFinder loads
+# `core` and `amd` from their sources only): a project's .core/ stays exactly the pinned set,
+# and a .pyc planted there, even one whose header matches its source, never runs.
+sys.dont_write_bytecode = True
+
+_MODULE = re.compile(r"^(core|amd)(\.[A-Za-z_][A-Za-z0-9_]*)*$")
+SHIPPED_PACKAGES = ("core", "amd")
+DEPENDENCIES = ("yaml", "jsonschema")
+_MODULE_SUFFIXES = (".py", ".pyc", ".pyo", ".pth", ".so", ".pyd")
+
+
+def _refuse(message: str) -> int:
+    sys.stderr.write(f"aec: {message}\n")
+    return 2
+
+
+def _under(path: str, top: str, *, resolve: bool = True) -> bool:
+    """`path` is `top` or inside it. resolve=False keeps symlinks: a venv's
+    python is a link to the system one, and it is the link that lies in the venv."""
+    norm = os.path.realpath if resolve else (lambda p: os.path.normpath(os.path.abspath(p)))
+    path, top = norm(path), os.path.realpath(top)
+    return path == top or path.startswith(top + os.sep)
+
+
+def _foreign_entries(root: str) -> list:
+    out = []
+    for name in sorted(os.listdir(root)):
+        full = os.path.join(root, name)
+        if os.path.isdir(full):
+            if name in DEPENDENCIES or name == "sitecustomize" or name == "usercustomize":
+                out.append(full)
+            elif name not in SHIPPED_PACKAGES and os.path.isfile(os.path.join(full, "__init__.py")):
+                out.append(full)
+        elif name.endswith(_MODULE_SUFFIXES):
+            out.append(full)
+    return out
+
+
+def _origin(name: str):
+    spec = importlib.util.find_spec(name)
+    if spec is None:
+        return None
+    if spec.origin and spec.origin not in ("namespace", "built-in", "frozen"):
+        return spec.origin
+    locations = list(spec.submodule_search_locations or [])
+    return locations[0] if locations else spec.origin
+
+
+def _projects(core_root: str) -> list:
+    """The project core.paths resolves, and the one a pinned copy sits in."""
+    from core.paths import PROJECT_FILE, ProjectNotFoundError, project_root
+    out = []
+    try:
+        out.append(str(project_root()))
+    except ProjectNotFoundError:
+        pass
+    parent = os.path.dirname(core_root)
+    if os.path.basename(core_root) == ".core" and os.path.isfile(os.path.join(parent, PROJECT_FILE)):
+        out.append(parent)
+    return list(dict.fromkeys(out))
+
+
+class _SourceOnly(importlib.machinery.SourceFileLoader):
+    """A source loader that never reads a cached .pyc: the code is compiled from the source."""
+
+    def get_code(self, fullname):
+        source = self.get_data(self.path)
+        return compile(source, self.path, "exec", dont_inherit=True)
+
+
+class _CoreFinder:
+    """Resolves exactly the core's own packages, and their modules, from the core root -- from
+    their SOURCES only; nothing else, and never bytecode."""
+
+    def __init__(self, root: str):
+        self.root = root
+
+    def find_spec(self, fullname, path=None, target=None):
+        top = fullname.split(".", 1)[0]
+        if top not in SHIPPED_PACKAGES:
+            return None
+        from importlib.machinery import PathFinder
+        spec = PathFinder.find_spec(fullname, [self.root] if fullname == top else path)
+        if spec is None:
+            return None
+        if not isinstance(spec.loader, importlib.machinery.SourceFileLoader):
+            raise ImportError(f"aec: {fullname} resolves to {spec.origin}, which is not a source file: "
+                              f"the core runs from its sources only")
+        spec.loader = _SourceOnly(spec.name, spec.origin)
+        return spec
+
+
+def main() -> int:
+    if not sys.flags.isolated:
+        return _refuse("refusing to run without -I: start it as `python3.10 -I <core>/bin/aec MODULE ...`; "
+                       "without -I the cwd and PYTHONPATH come before the core on the import path")
+    if len(sys.argv) < 2 or not _MODULE.match(sys.argv[1]):
+        shown = sys.argv[1] if len(sys.argv) > 1 else ""
+        return _refuse(f"usage: python3.10 -I <core>/bin/aec MODULE [ARGS...] -- MODULE is a dotted name "
+                       f"under `core` or `amd`, not {shown!r}")
+    core_root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+
+    foreign = _foreign_entries(core_root)
+    if foreign:
+        return _refuse(f"refusing: the core root {core_root} holds what the core does not ship: "
+                       f"{', '.join(foreign)}")
+
+    for package in SHIPPED_PACKAGES:
+        origin = _origin(package)
+        if origin is not None:
+            return _refuse(f"refusing: the interpreter's path holds a `{package}` of its own ({origin}); "
+                           f"this core is {core_root}")
+    sys.meta_path.insert(0, _CoreFinder(core_root))
+    for package in SHIPPED_PACKAGES:
+        origin = _origin(package)
+        if os.path.isdir(os.path.join(core_root, package)) and (origin is None or not _under(origin, core_root)):
+            return _refuse(f"refusing: `{package}` resolves to {origin}, not to this core ({core_root})")
+
+    projects = _projects(core_root)
+    for dep in DEPENDENCIES:
+        origin = _origin(dep)
+        if origin is None:
+            return _refuse(f"refusing: dependency `{dep}` is not importable under -I with {sys.executable}; "
+                           f"install it in the interpreter's own site-packages")
+        for label, top in (("the core root", core_root), *(("the project", p) for p in projects)):
+            if _under(origin, top):
+                return _refuse(f"refusing: dependency `{dep}` resolves to {origin}, inside {label}")
+
+    for project in projects:
+        for label, value in (("executable", sys.executable), ("prefix", sys.prefix)):
+            if value and (_under(value, project, resolve=False) or _under(value, project)):
+                return _refuse(f"refusing: the interpreter's {label} {value} lies inside the project {project} "
+                               f"(a project venv); run the core with an interpreter outside it")
+
+    # A gate run by a replay is handed its nonce on an inherited fd: read and close it now, before
+    # the gate's module runs or starts anything (core.evidence.write.take_nonce_from_fd).
+    from core.evidence import write as _evidence_write
+    try:
+        _evidence_write.take_nonce_from_fd()
+    except ValueError as exc:
+        return _refuse(f"refusing: {exc}")
+
+    module = sys.argv[1]
+    sys.argv = [module, *sys.argv[2:]]
+    # The checks above imported core.paths; a module already imported would make
+    # runpy warn on stderr, and a successful launch prints nothing of its own.
+    sys.modules.pop(module, None)
+    runpy.run_module(module, run_name="__main__", alter_sys=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

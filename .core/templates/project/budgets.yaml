@@ -1,0 +1,18 @@
+# The caps the loop runs under (core.state). Every cap starts unset: the
+# person sets each one, a non-negative integer; null is no answer, and there
+# is no "no limit". The loop stops and asks while any cap is unset.
+per_work_unit:
+  default:                  # every work unit, unless a unit of its own is named below
+    max_iterations: null    # attempts at one work unit
+    max_wall_clock_s: null  # seconds spent on one work unit
+    max_patch_count: null   # patches one work unit may add
+    max_diff_lines: null    # changed lines one work unit may add
+per_project:                # totals across all work units
+  max_iterations: null
+  max_wall_clock_s: null
+  max_patch_count: null
+  max_diff_lines: null
+# Optional, read by the pre-push hook only (defaults 8 MiB / 64 MiB):
+# push:
+#   max_blob_bytes: 8388608
+#   max_total_bytes: 67108864

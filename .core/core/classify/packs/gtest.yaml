@@ -1,0 +1,169 @@
+# Classifier pack for compiled C++ unit-test runs (runner_kind "gtest").
+# DETERMINISTIC -- no LLM in the path.
+#
+# Rules are evaluated top to bottom, FIRST MATCH WINS. A rule fires iff EVERY
+# predicate in its `when` block holds. If no rule fires the case is
+# `unclassified`, which BLOCKS the gate: silence is never green.
+#
+# The order is the routing priority:
+#   * a deterministic env or harness cause first, read from the DIAGNOSTICS
+#     (`diagnostics_matches`: the run's own output and any artifact error),
+#     never from the failed-assertion text, which is the test's to write: an
+#     assertion message that names a missing library is not an env failure
+#     (audit M6);
+#   * then flaky -- a result that flips across repeats with no such cause
+#     cannot be trusted as anything else.
+#     The LIMIT, stated: a test's own stdout can contain an env-looking line,
+#     and then it reads env rather than flaky (the runner's output is not yet
+#     parsed into per-test blocks -- a later row). Both outcomes go to a
+#     human; neither is green, neither is a patch;
+#   * env before known_gap -- a broken environment is fixed and re-run, not
+#     waved through as a quarantined gap;
+#   * layout invariant before numeric mismatch.
+#
+# Predicates (core/classify/run.py):
+#   status: passed|failed        aggregate outcome equals this
+#   outcomes_mixed: true|false   per-repeat outcomes disagree (flaky signal)
+#   known_gap: true|false        a non-expired known-gap selector matched
+#   failures_empty: true|false   zero recorded assertion failures
+#   exit_nonzero: true|false     the process exit code is a definite non-zero
+#   executed_zero: true|false    the run executed no test at all
+#   log_matches: [regex, ...]    ANY pattern found in stdout + failures + error
+#   diagnostics_matches: [regex] ANY pattern found in stdout + error, never in
+#                                the failed-assertion text
+#   cause_matches: [regex]       diagnostics + failures that are not assertion
+#                                failures (an exception the library raised)
+#   assertion_matches: [regex]   ANY pattern found in the failed-assertion text
+#                                ONLY, never in stdout
+#   phase: build|test            which phase produced the case (default test)
+#
+# Matching is case-insensitive. The rules are the source pipeline's rules at
+# 80890ef, moved as data; arch- and device-mismatch rules and the
+# library-specific markers were dropped (task A5), since arch and device
+# belong to the target profile.
+
+schema_version: classify.v1
+rules:
+
+  # During a TEST RUN an absent symbol or library is the environment the binary
+  # was launched in; the same text during a BUILD is a port defect (build pack).
+  - id: env-missing-symbol
+    class: env
+    reason: missing-symbol
+    when:
+      status: failed
+      diagnostics_matches:
+      - undefined reference
+      - undefined symbol
+      - cannot open shared object
+      - cannot find -l
+
+  # The gate was told to run something that is not there. Without this rule
+  # the case fell through to `unclassified`, which halts the pipeline and
+  # addresses nobody; env routes it to preflight, where a build that produced no
+  # binary belongs.
+  - id: env-binary-absent
+    class: env
+    reason: binary-absent
+    when:
+      status: failed
+      diagnostics_matches:
+      - No such file or directory
+      - Permission denied
+
+  # Out of memory on the host or the device.
+  - id: env-oom
+    class: env
+    reason: oom
+    when:
+      status: failed
+      diagnostics_matches:
+      - out of memory
+      - hipErrorOutOfMemory
+      - std::bad_alloc
+      - CUDA out of memory
+
+  # The runner's own output cannot be trusted: route to the selftest.
+  - id: harness-malformed-artifact
+    class: harness
+    reason: malformed-artifact
+    when:
+      status: failed
+      diagnostics_matches:
+      - ValidationError
+      - JSONDecodeError
+      - required property
+      - SchemaError
+      - malformed
+
+  # A result that disagrees across the repeats, with no env cause above, is flaky.
+  - id: flaky-unstable
+    class: flaky
+    reason: unstable
+    when:
+      outcomes_mixed: true
+
+  # Nothing failed -> nothing to classify.
+  - id: pass-clean
+    class: pass
+    reason: clean
+    when:
+      status: passed
+
+  # Non-zero exit but not a single recorded assertion failure (a crash before
+  # any result was written): a runner problem.
+  - id: harness-no-failures
+    class: harness
+    reason: no-failures
+    when:
+      status: failed
+      failures_empty: true
+      exit_nonzero: true
+
+  # A quarantined, unexpired known gap: continue.
+  - id: known-gap-quarantined
+    class: known_gap
+    reason: quarantined
+    when:
+      known_gap: true
+
+  # A device kernel instantiation missing from a build we control: the
+  # environment is fine, the arch-specific code object is not. HIP's own
+  # phrasing, which matches none of the env-missing-symbol patterns.
+  - id: port-missing-kernel-symbol
+    class: port
+    reason: missing-kernel-symbol
+    when:
+      status: failed
+      log_matches:
+      - Cannot find Symbol with name
+
+  # A layout or packing invariant. Every entry is a REGEX (re.search,
+  # IGNORECASE), not a literal. The \b on the prose markers is load-bearing:
+  # mangled C++ symbols contain `layout` between word characters, and a bare
+  # `layout` matched them and turned a crash into a layout defect.
+  - id: port-layout-invariant
+    class: port
+    reason: layout-invariant
+    when:
+      status: failed
+      assertion_matches:
+      - \blayout\b
+      - \binvariant\b
+      - \binterleav
+      - list codes
+
+  # A numeric tolerance mismatch, on semantic tokens only: a bare equality
+  # failure is not enough, so an unrecognised failure stays unclassified
+  # rather than guessed.
+  - id: port-numeric-mismatch
+    class: port
+    reason: numeric-mismatch
+    when:
+      status: failed
+      assertion_matches:
+      - abs_error
+      - relative error
+      - tolerance exceeded
+      - ulp
+      - max diff

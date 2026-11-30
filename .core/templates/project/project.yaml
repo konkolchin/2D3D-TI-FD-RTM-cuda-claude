@@ -1,0 +1,78 @@
+# What this enablement project must turn green (schema project.v1, see
+# .core/contracts/project.schema.json). Validate with:
+#
+#     python3.10 -I .core/bin/aec core.project validate
+#
+# The three `~` (null) values marked `fill:` are placeholders; the file does
+# not validate until each is replaced. The ladder below is a starting point: adjust the
+# gates to the library, keeping gate ids unique across layers.
+schema_version: project.v1
+name: {{name}}
+components:
+  - name: {{name}}
+    source: ~        # fill: the upstream git URL
+    sha: ~           # fill: the pinned upstream commit, 40 hex, in quotes ("...")
+    patches: patches/{{name}}
+targets: [~]       # fill: target ids, each with a profile in the core's amd/targets/
+adapters:
+  test_runner: [python3.10, adapters/test_runner.py]
+  reference:   [python3.10, adapters/reference.py]
+  provenance:  [python3.10, adapters/provenance.py]
+  build:       [python3.10, adapters/build.py]
+layers:
+  - id: L0
+    title: host
+    gates:
+      - {id: preflight, scope: per_target, required: true}
+  - id: L1
+    title: integrity
+    gates:
+      - {id: reference_freeze, scope: common, required: true}
+      - {id: weakening, scope: common, required: true}
+  - id: L2
+    title: correctness on the GPU
+    gates:
+      - {id: tests, scope: per_target, required: true}
+      - {id: reference, scope: per_target, required: true}
+      - {id: provenance, scope: per_target, required: true}
+# The test surface: everything that decides WHAT is tested and what counts as
+# passing, as globs relative to each component's source tree (the paths a patch
+# names). The weakening gate fences it: a patch series that touches any of it
+# stops for a human (unless a weakening rule refuses it outright). A NEW file
+# matching a glob counts as touching it (a conftest.py added where none was),
+# and a rename is judged on both of its names. Add the library's own test
+# inputs, decks, comparison scripts and expected-value files. Protected by the
+# freeze: changing this list after the freeze leaves cells not_verified.
+test_surface:
+  - "**/test/**"
+  - "**/tests/**"
+  - "**/testing/**"
+  - "**/unittest/**"
+  - "**/unittests/**"
+  - "**/test_*.py"
+  - "**/*_test.py"
+  - "**/*_test.cc"
+  - "**/*_test.cpp"
+  - "**/*_test.cu"
+  - "**/*_test.hip"
+  - "**/conftest.py"
+  - "**/pytest.ini"
+  - "**/setup.cfg"
+  - "**/tox.ini"
+  - "**/pyproject.toml"
+  - "**/CMakeLists.txt"
+  - "**/*.cmake"
+  - "**/CTestTestfile.cmake"
+  - "**/Makefile"
+  - "**/*.mk"
+  - "**/*.deck"
+  - "**/*.inp"
+  - "**/expected*"
+  - "**/reference*"
+  - "**/*.ref"
+selftest:
+  cases:
+    - {id: cpu-only, kind: cpu_only, gate: provenance}
+    - {id: out-of-tolerance, kind: out_of_tolerance, gate: reference}
+    - {id: weakening, kind: weakening, gate: weakening}
+    - {id: tampered-reference, kind: tampered_reference, gate: reference_freeze}

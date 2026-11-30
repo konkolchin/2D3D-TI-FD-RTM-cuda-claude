@@ -1,0 +1,184 @@
+{
+  "$id": "contracts/evidence.v2.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Evidence artifact v2",
+  "description": "Every gate writes exactly one evidence artifact per target through core.evidence. One missing required field makes the artifact invalid and it never reaches the verdict. v2 adds gate, target and recipe_hash to v1; a v1 artifact is not a v2 artifact.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "gate",
+    "target",
+    "block",
+    "class",
+    "status",
+    "pins_hash",
+    "recipe_hash",
+    "input_hashes",
+    "code_sha",
+    "host_fingerprint",
+    "timestamp",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "description": "Schema identity; pins the artifact to this contract.",
+      "type": "string",
+      "const": "evidence.v2"
+    },
+    "gate": {
+      "description": "The gate id from project.yaml that this artifact is evidence for.",
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "description": "A target id listed in project.yaml, or the literal 'common' for a gate that does not depend on the target.",
+      "type": "string",
+      "minLength": 1
+    },
+    "block": {
+      "description": "Producing block of the project's pipeline.",
+      "type": "string",
+      "minLength": 1
+    },
+    "class": {
+      "description": "Failure taxonomy. 'none' for a non-failure artifact. 'unclassified' is the deterministic rule table declining to label a failure: it blocks, and it must be recordable, or the one state that halts the pipeline is the one state that leaves no evidence.",
+      "type": "string",
+      "enum": [
+        "port",
+        "harness",
+        "env",
+        "known_gap",
+        "flaky",
+        "hitl",
+        "none",
+        "unclassified"
+      ]
+    },
+    "status": {
+      "description": "Terminal outcome of the block.",
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "skipped",
+        "void",
+        "escalated"
+      ]
+    },
+    "pins_hash": {
+      "description": "Hash of the resolved pins this artifact was produced under.",
+      "type": "string",
+      "minLength": 1
+    },
+    "recipe_hash": {
+      "description": "Hash of the pinned upstream commits and the ordered patch series the tree was materialised from. A changed patch series changes it, so evidence over an older series no longer matches.",
+      "type": "string",
+      "minLength": 1
+    },
+    "input_hashes": {
+      "description": "Content-addressed input hashes; block skipping compares these.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "code_sha": {
+      "description": "Git commit of the core that produced the artifact, or 'unknown' when the core is not its own git checkout.",
+      "type": "string",
+      "minLength": 1
+    },
+    "host_fingerprint": {
+      "description": "Host identity (kernel, ROCm, devices, CPU), and always `interpreter` {executable, version, prefix}: the Python that produced the artifact (core.launch.interpreter).",
+      "type": "object"
+    },
+    "timestamp": {
+      "description": "Production time, ISO 8601 / RFC 3339.",
+      "type": "string",
+      "format": "date-time",
+      "minLength": 1
+    },
+    "payload": {
+      "description": "Gate-specific evidence body. Every gate artifact also carries the common run block `run` (contracts/README.md rule 6), written by the gate preamble; the verdict reads a gate artifact's facts from it only, and a gate artifact without a complete `run` block is not_verified (no run block).",
+      "type": "object",
+      "properties": {
+        "run": {
+          "description": "The common run block: under which core, budgets, target profile and freeze state the artifact was produced. The verdict requires every key below but freeze_id in its shape; a block missing one counts as no block.",
+          "type": "object",
+          "properties": {
+            "core_copy": {
+              "type": "string",
+              "minLength": 1,
+              "description": "\"verified against <commit>\" or \"not independently verified\""
+            },
+            "budgets_hash": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "sha256 of budgets.yaml, null without the file"
+            },
+            "target_profile_hash": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "sha256 of the target profile, null for a common gate"
+            },
+            "targets_dir": {
+              "description": "the targets directory used, with no machine path: kind core (the core's amd/targets), project (path relative to the project root) or outside (path null)",
+              "type": "object",
+              "required": [
+                "kind",
+                "path"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "core",
+                    "project",
+                    "outside"
+                  ]
+                },
+                "path": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "interpreter": {
+              "type": "string",
+              "minLength": 1,
+              "description": "sys.executable"
+            },
+            "changed_since_freeze": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "names of freeze-payload fields and project.<key> that differ"
+            },
+            "scratch_of": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "the outer project of a scratch copy, null for a real project"
+            },
+            "freeze_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "sha256 of the canonical JSON of evidence/reference_freeze.json the run was judged under (core.frozen.freeze_identity), null when no freeze could be read; optional, not one of the facts that make a block. The verdict counts a gate cell only under the current freeze and the pinned core (the artifact's code_sha equal to core.lock's commit): a re-freeze or a re-pin leaves the cells made before it not_verified, reference_freeze/common excepted"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# What the port is built from and checked with (core.pins). Every pin must be
+# immutable: a 40-hex commit, an exact version, an image by @sha256 digest.
+# Every value starts unset. The toolchain is recorded from this host, the
+# sources are yours to fill (the pinned commits of the library):
+#
+#     python3.10 -I .core/bin/aec core.pins observe
+#     python3.10 -I .core/bin/aec core.pins
+schema_version: pins.v1
+sources:
+  2d3d-ti-fd-rtm:
+    repo: https://github.com/Rtoax/2D3D-TI-FD-RTM-cuda
+    sha: 8ff789ca8fb5acc08a672561722488077b50ae8a
+toolchain:
+  python:
+    version: 3.10.12
+    path: /usr/bin/python3.10
+    sha256: sha256:a2f33a6e006989270f4340528eb61f8f97366e00a5d1b602ac8672ea44fc56ae
+  jsonschema:
+    version: 3.2.0
+  yaml:
+    version: 5.4.1
+  git:
+    version: 2.34.1
+    path: /usr/bin/git
+    sha256: sha256:07997209f4513fdee3e1eb151b1c37d56cfe37f9915d331ec37d688c6b9d3ce9
+  rocm:
+    version: 7.0.2
+    build: 7.0.2
+  hipcc:
+    version: 7.0.51831-7c9236b16
+    path: /opt/rocm-7.0.2/bin/hipcc
+    sha256: sha256:d03d71a32f813326fad9b899c85e41b017394de5c519d4e912cb5463c39c7a22

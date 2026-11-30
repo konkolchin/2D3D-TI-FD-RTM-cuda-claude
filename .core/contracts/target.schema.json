@@ -1,0 +1,112 @@
+{
+  "$id": "contracts/target.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Target profile",
+  "description": "One AMD target: what the device reports and which ROCm versions were validated on it. A profile lives at amd/targets/<id>.yaml and is written from live captures (tests/fixtures/amd/<id>/), never composed. amd.targets.load_target refuses a profile with verified: false. No $ref: jsonschema 3.2.0 would resolve it over the network.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "family",
+    "arch",
+    "wave_size",
+    "product_match",
+    "rocm",
+    "verified"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "not": {
+        "const": "common"
+      },
+      "description": "the target id; equals the file name without .yaml. 'common' is reserved: it marks a common gate's cell in evidence and in project.yaml"
+    },
+    "family": {
+      "enum": [
+        "radeon",
+        "instinct"
+      ]
+    },
+    "arch": {
+      "type": "string",
+      "pattern": "^gfx[0-9a-f]+$",
+      "description": "the agent Name rocminfo reports for the device; matched exactly, never by prefix"
+    },
+    "wave_size": {
+      "enum": [
+        32,
+        64
+      ],
+      "description": "rocminfo Wavefront Size of the device"
+    },
+    "product_match": {
+      "type": "string",
+      "minLength": 1,
+      "description": "a Python regex searched in each line of rocm-smi --showproductname; it must hit the device's Card Series line and no other device's"
+    },
+    "rocm": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+      },
+      "description": "ROCm versions validated on this target"
+    },
+    "role": {
+      "enum": ["development", "acceptance"],
+      "description": "development: a card the pipeline is shown to work on, never the claim (a pass there is exit 5); acceptance: the card whose result counts. Absent is acceptance."
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "true only once the profile was checked against live captures on a host with the device"
+    },
+    "captured": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "date",
+        "host"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "run_wrapper": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "optional: the argv prefix that wraps a device run of this target (the sampler). The core substitutes WHOLE elements only, exactly {python}, {aec} (the core's bin/aec launcher), {target} and {telemetry}; any other '{' or '}' is refused, {telemetry} is required. Absent: no sampling, telemetry.json never touched, provenance void."
+    }
+  },
+  "if": {
+    "properties": {
+      "verified": {
+        "const": true
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "captured"
+    ]
+  }
+}

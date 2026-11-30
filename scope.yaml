@@ -1,0 +1,107 @@
+# The onboarding scope of this enablement project (schema scope.v1,
+# contracts/scope.schema.json of the core). Every field starts unanswered.
+# The agent fills it in with the human during onboarding, one question at a
+# time; null, a blank string or `unknown` is no answer. Check with:
+#
+#     python3.10 -I .core/bin/aec core.scope check
+#
+# Exit 0 complete, 1 incomplete (the open fields are named), 2 malformed.
+#
+# An answer the agent PROPOSES and the person has not yet confirmed is listed
+# in `provisional:` below by its field path (budgets caps as
+# budgets.yaml:per_project.max_iterations). check names each and still exits
+# 0, so work goes on; the freeze and the delivery refuse until the person
+# confirms each one by removing it from the list. `answered:` may record
+# where the person's answers came from.
+schema_version: scope.v1
+provisional: []
+library:
+  repository: https://github.com/Rtoax/2D3D-TI-FD-RTM-cuda
+  revision: 8ff789ca8fb5acc08a672561722488077b50ae8a
+  workload: all
+  out_of_scope: []
+targets: [gfx1100]
+delivery:
+  per_target: false
+  form: fork_branch
+  upstream_pr: false
+  third_party_compat_layers: false
+verification:
+  mode: local
+  rental_budget: 0
+  allow_not_verified: []
+rights:
+  licence: GPL-3.0
+  distribution_model: uploaded on GitHub
+correctness:
+  reference_source: cuda
+  tolerances: "1% is the tolerance for deciding the port is OK"
+  nvidia_available: true
+autonomy:
+  mode: autonomous
+  contact: "in this chat only"           # how to reach the human
+budgets:
+  deadline: "2026-11-30"
+  iterations: 20
+  llm_spend: 200         # USD, or unlimited (the human's decision: not capped); nothing in the core enforces it
+  gpu_credits: 100       # USD
+optimization:
+  hyperloom: wanted         # required | wanted | none
+  metric: "wall-clock"
+  gain_is_acceptance: true
+confidentiality:
+  external_llm: true      # may code and data go to an external LLM provider
+  rented_machine: true    # may code and data go to a rented machine
+data:
+  sets: ["models/anisotropic/waxian_vel_201201201.dat", "models/anisotropic/waxian_eps_201201201.dat", "models/anisotropic/waxian_del_201201201.dat"]              # list of test data sets
+  may_leave_host: true
+machine:
+  shared: true
+  sudo: true
+  containers: true
+  network: true
+git:
+  remote: "https://github.com/konkolchin/2D3D-TI-FD-RTM-cuda-claude.git"            # where the project repository lives
+  agent_may: ["commit", "push branches"]         # list of what the agent may do in git
+done:
+  definition: "the port works within the 1% tolerance with respect to the CUDA version"        # what counts as done
+  recipients: ["Konstantin Kolchin"]        # list of who receives what
+answered:
+  library.repository: "Named by K.V. Kolchin on 27 November 2026 as the CUDA library under test"
+  library.workload: "K.V. Kolchin on 27 November 2026: all"
+  library.revision: "Chosen 27 November 2026 as the tip of upstream master after 'take any suitable'"
+  library.out_of_scope: "K.V. Kolchin on 27 November 2026: nothing"
+  targets: "K.V. Kolchin on 27 November 2026: yes to gfx1100, the development card"
+  delivery.per_target: "K.V. Kolchin on 27 November 2026: yes, one delivery for all targets"
+  delivery.form: "K.V. Kolchin on 27 November 2026: fork branch, so it can be compared with the existing HIP port"
+  delivery.upstream_pr: "K.V. Kolchin on 27 November 2026: no"
+  delivery.third_party_compat_layers: "K.V. Kolchin on 27 November 2026: yes, AMD's own stack only"
+  verification.mode: "K.V. Kolchin on 27 November 2026 named 172.19.141.14, which is this host, so mode is local"
+  verification.rental_budget: "K.V. Kolchin on 27 November 2026: yes, 0 USD"
+  verification.allow_not_verified: "K.V. Kolchin on 27 November 2026: yes, empty list, gfx1100 must be verified"
+  rights.licence: "K.V. Kolchin on 27 November 2026: yes, GPL-3.0, the upstream LICENSE"
+  rights.distribution_model: "K.V. Kolchin on 27 November 2026: uploaded on GitHub"
+  correctness.reference_source: "K.V. Kolchin on 27 November 2026: rolled back from CPU run to CUDA, because a CPU comparison will not match"
+  correctness.tolerances: "K.V. Kolchin on 27 November 2026: 1% is the tolerance for deciding the port is OK"
+  correctness.nvidia_available: "K.V. Kolchin on 27 November 2026: yes"
+  autonomy.mode: "K.V. Kolchin on 27 November 2026 ran core.autonomy set --mode auto; the log names the placeholder YOUR NAME"
+  autonomy.contact: "Konstantin Kolchin, 28 November 2026: by this chat only"
+  budgets.deadline: "Konstantin Kolchin, 28 November 2026: 2026-11-30"
+  budgets.iterations: "Konstantin Kolchin, 28 November 2026: 20 project total, proposed by the agent and accepted"
+  budgets.llm_spend: "Konstantin Kolchin, 28 November 2026: 200 USD"
+  budgets.gpu_credits: "Konstantin Kolchin, 28 November 2026: 100 USD"
+  optimization.hyperloom: "Konstantin Kolchin, 28 November 2026: wanted"
+  optimization.metric: "Konstantin Kolchin, 28 November 2026: wall-clock"
+  optimization.gain_is_acceptance: "Konstantin Kolchin, 28 November 2026: yes, a measured gain is required"
+  confidentiality.external_llm: "Konstantin Kolchin, 28 November 2026: yes"
+  confidentiality.rented_machine: "Konstantin Kolchin, 28 November 2026: yes"
+  data.sets: "Konstantin Kolchin, 28 November 2026: accepted the proposal, the waxian models in models/anisotropic checked against reference/cpu"
+  data.may_leave_host: "Konstantin Kolchin, 28 November 2026: yes"
+  machine.shared: "Konstantin Kolchin, 28 November 2026: yes"
+  machine.sudo: "Konstantin Kolchin, 29 November 2026: yes, sudo may be used"
+  machine.containers: "Konstantin Kolchin, 29 November 2026: yes"
+  machine.network: "Konstantin Kolchin, 29 November 2026: full internet access; the schema accepts only yes or no, so this records yes"
+  git.remote: "Konstantin Kolchin, 29 November 2026: https://github.com/konkolchin/2D3D-TI-FD-RTM-cuda-claude.git; force-push block on main confirmed via the GitHub rules API (ruleset 28343905, non_fast_forward)"
+  git.agent_may: "Konstantin Kolchin, 29 November 2026: commit, push branches"
+  done.definition: "Konstantin Kolchin, 29 November 2026: the port works within the 1% tolerance with respect to the CUDA version"
+  done.recipients: "Konstantin Kolchin, 30 November 2026: me"

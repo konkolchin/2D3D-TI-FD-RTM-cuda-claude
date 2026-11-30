@@ -1,0 +1,140 @@
+# Classifier pack for pytest runs (runner_kind "pytest"). DETERMINISTIC -- no
+# LLM in the path. First match wins; an unmatched case is `unclassified` and
+# blocks the gate.
+#
+# The input is a normalised test run (contract test_run.v1) turned into a case
+# by core/classify/run.py: `failures` are the messages of failed and erroring
+# tests, `stdout` carries the run's diagnostics (lines that belong to no single
+# test: collection errors, import errors), `executed` counts the tests that
+# actually ran.
+#
+# The order is the routing priority:
+#   * a deterministic environment cause first -- an import, collection or
+#     device error. Env rules read `cause_matches`: the run's diagnostics and
+#     the failures that are NOT assertion failures (an exception the library
+#     raised). An assertion's own text is the test's to write, so "AssertionError:
+#     wrong result (hipErrorNoDevice)" is a port failure, never env (audit M6).
+#     The LIMIT, stated: an exception a test raises itself (raise
+#     RuntimeError("requires a working device")) reads like one the library
+#     raised -- without traceback frames the core cannot tell them apart. It
+#     can only move a failure to env, which is never green and never patched.
+#     Likewise a non-assertion exception that merely carries an env word --
+#     "ValueError: result mismatch; requires a working GPU device", a custom
+#     MismatchError naming hipErrorNoDevice -- reads env when no test passed.
+#     And an AssertionError failing in 2 of 3 repeats reads flaky, by the ruling;
+#   * an assertion failure outranks the diagnostics: a run in which any test
+#     failed its own check imported and ran that test, so an import or
+#     collection string in the adapter-written diagnostics does not make it env;
+#   * a device error is env only when NO test of the run passed: a device that
+#     ran some tests is not unavailable, and the error is the library's own
+#     (port). Which tests passed is still the adapter's word;
+#   * then flaky -- a test that failed in some, not all, of N repeats, with no
+#     deterministic cause. The repeat counts come from the adapter, which the
+#     agent writes, so they cannot launder a deterministic failure: a test that
+#     failed in EVERY repeat makes the run not flaky whatever another test's
+#     counts say (core/classify/run.py). Flaky is never green and never retried
+#     into green: the loop hands it to a human, and a test that failed in an
+#     earlier run of the same recipe and "passes" now only by its repeats is
+#     still reported as having failed in some repeats;
+#   * an import or collection error before "nothing ran": a run that executed
+#     nothing BECAUSE a module would not import is an environment fault with a
+#     named cause, not a harness fault;
+#   * a backend that refuses for want of a device is the environment, never the
+#     port -- a patch cannot conjure a GPU;
+#   * nothing executed, with nothing explaining it, is a harness fault and
+#     never green: "no signal" is not a pass;
+#   * only then pass, and an assertion or numerical mismatch is the port.
+#
+# Every rule is backed by a captured run under tests/fixtures/captured/.
+
+schema_version: classify.v1
+rules:
+
+  # A module the tests need is not installed, or a test module will not import.
+  # Captured: porewise/19 (scipy missing: ModuleNotFoundError in 3 tests),
+  # toy-pytest/06 (a collection error; nothing executed).
+  - id: env-import-error
+    class: env
+    reason: import-error
+    when:
+      status: failed
+      assertion_failed: false
+      cause_matches:
+        - "ModuleNotFoundError"
+        - "ImportError while importing"
+        - "ERROR collecting"
+        - "No module named"
+
+  # The library's backend selection refuses: no usable device or GPU runtime.
+  # The phrasing is the library's own; PoreWise says "cuda-sparse requires a
+  # working CUDA device and CuPy runtime" (porewise/11, outside pytest).
+  # Env only when NO test of the run passed (else the next rule: port) and no
+  # failure is an assertion. Captured under pytest: toy-pytest/10 (the device
+  # test alone, nothing passed).
+  - id: env-device-unavailable
+    class: env
+    reason: device-unavailable
+    when:
+      status: failed
+      assertion_failed: false
+      some_passed: false
+      cause_matches:
+        - "requires a working .*device"
+        - "no (cuda|hip|rocm|gpu)[- ]capable device"
+        - "hipErrorNoDevice"
+        - "cudaErrorNoDevice"
+
+  # The same device error in a run where other tests PASSED: a device that ran
+  # some tests is not unavailable, so the library raised it on its own fault.
+  # Still the adapter's word about which tests passed. Captured: toy-pytest/07
+  # (test_ok passed, test_gpu raised "gpu requires a working GPU device").
+  - id: port-device-error-with-passes
+    class: port
+    reason: device-error-with-passes
+    when:
+      status: failed
+      assertion_failed: false
+      some_passed: true
+      cause_matches:
+        - "requires a working .*device"
+        - "no (cuda|hip|rocm|gpu)[- ]capable device"
+        - "hipErrorNoDevice"
+        - "cudaErrorNoDevice"
+
+  # A test failed in some, not all, of the N repeats.
+  # Captured: toy-pytest/02..04 (one test fails on repeat 2 of 3).
+  - id: flaky-unstable
+    class: flaky
+    reason: unstable
+    when:
+      outcomes_mixed: true
+
+  # Nothing ran and nothing says why: the run proves nothing.
+  # Captured: toy-pytest/05 (every test deselected, exit 5).
+  - id: harness-zero-executed
+    class: harness
+    reason: zero-executed
+    when:
+      executed_zero: true
+
+  # Tests ran and none failed.
+  # Captured: porewise/21 (GPU), porewise/22 (CPU with scipy).
+  - id: pass-clean
+    class: pass
+    reason: clean
+    when:
+      status: passed
+
+  # An assertion failed or a numerical comparison is outside its tolerance.
+  # Matched in the failure text only. Captured: toy-pytest/01 (assert_allclose).
+  - id: port-assertion
+    class: port
+    reason: assertion
+    when:
+      status: failed
+      assertion_matches:
+        - "AssertionError"
+        - "Not equal to tolerance"
+        - "Mismatched elements"
+        - "Max (absolute|relative) difference"
+        - "(?m)^(E\\s+)?assert\\b"

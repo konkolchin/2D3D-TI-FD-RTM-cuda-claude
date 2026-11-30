@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "reference_measured.v1 -- what the target computation measured",
+  "description": "Written by `reference run` to --out. Only what was measured: a metric carries its name and measured value, never a reference or a tolerance; those are read by the core from the frozen refs/expected.json (reference_expected.v1). A library's own solver-only time may be reported as solver_seconds: recorded as the adapter's claim, never a measure. Self-contained, with no schema references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "metrics"],
+  "properties": {
+    "schema_version": {"const": "reference_measured.v1"},
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "measured"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "measured": {"type": "number"}
+        }
+      }
+    },
+    "solver_seconds": {"type": "number", "minimum": 0}
+  }
+}

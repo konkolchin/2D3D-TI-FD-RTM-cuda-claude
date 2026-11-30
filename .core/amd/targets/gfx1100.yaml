@@ -1,0 +1,27 @@
+# Radeon RX 7900 XTX (Navi 31). Written from the live captures in
+# tests/fixtures/amd/gfx1100/ (see the README there); every value below is
+# read from one of them:
+#   arch, wave_size   02-rocminfo.txt and 03-rocminfo-unmasked.txt
+#                     (agent Name, Wavefront Size)
+#   product_match     04-rocm-smi-showproductname.txt (Card Series line;
+#                     it does not hit the integrated GPU's line)
+#   rocm              tests/fixtures/captured/porewise/24-host-facts.txt
+#                     (/opt/rocm/.info/version on the same host, same day)
+id: gfx1100
+family: radeon
+arch: gfx1100
+wave_size: 32
+product_match: 'Card Series:\s+Radeon RX 7900 XTX\s*$'
+rocm: ["7.0.2"]
+verified: true
+# The development card (AGENTS.md: a development host is not the target): a pass on it is a
+# working claim, exit 5; the result that counts is the AMD Instinct's.
+role: development
+captured:
+  command: "rocm-smi --showpids; rocminfo; env -u ROCR_VISIBLE_DEVICES rocminfo; rocm-smi --showproductname"
+  date: "2026-11-18T16:16:07Z"
+  host: amd-rx7900xtx
+# The run wrapper (Task B3c): a device run of this target is sampled by amd.sampler, which
+# writes the telemetry the provenance gate judges. The core substitutes the four
+# placeholders as whole elements; {aec} is the core's bin/aec launcher.
+run_wrapper: ["{python}", "-I", "{aec}", "amd.sampler", "--target", "{target}", "--out", "{telemetry}", "--"]

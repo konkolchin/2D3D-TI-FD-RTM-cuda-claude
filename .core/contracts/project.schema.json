@@ -1,0 +1,272 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "project.v1 -- an enablement project's description (project.yaml)",
+  "description": "The single source of what must be green. Shape only: gate-id uniqueness across layers and the existence of a target profile per target are checked by core.project, not here. Self-contained, with no schema references: jsonschema 3.2.0 would resolve them over the network.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "components",
+    "targets",
+    "adapters",
+    "layers",
+    "selftest"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "project.v1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "source",
+          "sha",
+          "patches"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "patches": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![/\\\\])(?!(.*[/\\\\])?\\.\\.([/\\\\]|$)).+$",
+            "description": "directory of the component's patch series, relative to the project root and inside it: no absolute path, no .. segment (core.project also refuses one that resolves outside through a symlink)"
+          }
+        }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+        "description": "a target id; <targets_dir>/<id>.yaml must exist"
+      }
+    },
+    "adapters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "test_runner",
+        "reference",
+        "provenance",
+        "build"
+      ],
+      "properties": {
+        "test_runner": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reference": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "build": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "description": "ordered; a layer opens only when the one before is green",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "gates"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "scope",
+                "required"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+                  "description": "unique across all layers"
+                },
+                "scope": {
+                  "enum": [
+                    "common",
+                    "per_target"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "selftest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cases"
+      ],
+      "properties": {
+        "cases": {
+          "type": "array",
+          "description": "which kinds are mandatory is the selftest gate's rule (task A9), not the schema's",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "gate"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gate": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "carry": {
+          "type": "array",
+          "description": "directories or files under work/ that git does not carry but a gate run in the selftest's scratch clone needs (a dependency built once, e.g. work/deps): copied into every clone, never rebuilt there",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^work/[^/].*$"
+          }
+        }
+      }
+    },
+    "test_surface": {
+      "description": "The test surface: globs, relative to each component's source tree (as a patch names its paths), for everything that decides what is tested and what counts as passing - test sources, conftest and runner configuration, build files' test lists, comparison scripts and thresholds, reference inputs and input decks, expected-value files. The weakening gate fences it: a patch series touching it stops for a human unless a weakening rule already refuses it. `**` spans directories; `*` and `?` stay within one. Protected by the freeze. Optional in the shape; the weakening gate and core.scope check refuse an empty one.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "delivery": {
+      "description": "The human's delivery settings. require_sandbox (default true): the isolated delivery gate runs its adapters only inside the sandbox, and a host without a usable one is exit 2, never a weaker pass. sandbox (default true): false runs path-only, allowed only with require_sandbox false; a path-only pass reads not_verified in the verdict.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "require_sandbox": {
+          "type": "boolean"
+        },
+        "sandbox": {
+          "type": "boolean"
+        }
+      }
+    },
+    "bench": {
+      "description": "The bench gate's settings. repeats: how many times the reference adapter's run is timed under one --gpu-approved (at least 4: the first run is kept apart and a comparison needs 3 later runs); default 5.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repeats": {
+          "type": "integer",
+          "minimum": 4
+        },
+        "cpu_reference": {
+          "description": "The CPU reference's configuration for gate bench_cpu_reference (the PoC's comparison 1): what the CPU was allowed to use, declared, set for the run and recorded. env: the variables set for the reference adapter's run-cpu (OMP_NUM_THREADS, ...); mpi_ranks: how many ranks the adapter starts; as: the scope's answer in words (e.g. 'the library as it ships, run as its docs say').",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "env",
+            "mpi_ranks",
+            "as"
+          ],
+          "properties": {
+            "env": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "pattern": "^[A-Z_][A-Z0-9_]*$"
+              }
+            },
+            "mpi_ranks": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "as": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

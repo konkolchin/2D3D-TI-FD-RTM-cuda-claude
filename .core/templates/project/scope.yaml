@@ -1,0 +1,68 @@
+# The onboarding scope of this enablement project (schema scope.v1,
+# contracts/scope.schema.json of the core). Every field starts unanswered.
+# The agent fills it in with the human during onboarding, one question at a
+# time; null, a blank string or `unknown` is no answer. Check with:
+#
+#     python3.10 -I .core/bin/aec core.scope check
+#
+# Exit 0 complete, 1 incomplete (the open fields are named), 2 malformed.
+#
+# An answer the agent PROPOSES and the person has not yet confirmed is listed
+# in `provisional:` below by its field path (budgets caps as
+# budgets.yaml:per_project.max_iterations). check names each and still exits
+# 0, so work goes on; the freeze and the delivery refuse until the person
+# confirms each one by removing it from the list. `answered:` may record
+# where the person's answers came from.
+schema_version: scope.v1
+provisional: []
+library:
+  repository: null        # upstream repository URL
+  revision: null          # commit or release
+  workload: null          # the concrete computation
+  out_of_scope: null      # list of what is out of scope
+targets: null             # list of target ids (profiles in amd/targets/)
+delivery:
+  per_target: null        # true: one delivery per target; false: one for all
+  form: null              # patch_series | fork_branch | package | container
+  upstream_pr: null       # true if an upstream pull request is intended
+  third_party_compat_layers: null  # may a third-party CUDA-on-AMD layer be used; propose false
+verification:
+  mode: null              # local | remote | rented
+  rental_budget: null     # USD for a rented machine; 0 when none
+  allow_not_verified: null  # target ids that may stay not verified (pass_partial); never a gate; [] with one target
+rights:
+  licence: null
+  distribution_model: null
+correctness:
+  reference_source: null  # cpu | cuda | analytical
+  tolerances: null        # metrics and tolerances
+  nvidia_available: null  # true if an NVIDIA card is available for comparison
+autonomy:
+  mode: null              # hitl | autonomous
+  contact: null           # how to reach the human
+budgets:
+  deadline: null
+  iterations: null
+  llm_spend: null         # USD, or unlimited (the human's decision: not capped); nothing in the core enforces it
+  gpu_credits: null       # USD
+optimization:
+  hyperloom: null         # required | wanted | none
+  metric: null
+  gain_is_acceptance: null
+confidentiality:
+  external_llm: null      # may code and data go to an external LLM provider
+  rented_machine: null    # may code and data go to a rented machine
+data:
+  sets: null              # list of test data sets
+  may_leave_host: null
+machine:
+  shared: null
+  sudo: null
+  containers: null
+  network: null
+git:
+  remote: null            # where the project repository lives
+  agent_may: null         # list of what the agent may do in git
+done:
+  definition: null        # what counts as done
+  recipients: null        # list of who receives what
