@@ -53,7 +53,7 @@ confidentiality:
   external_llm: true      # may code and data go to an external LLM provider
   rented_machine: true    # may code and data go to a rented machine
 data:
-  sets: ["inputs/waxian_vel_201201201.dat", "inputs/waxian_eps_201201201.dat", "inputs/waxian_del_201201201.dat"]              # list of test data sets
+  sets: ["inputs/waxian_vel_201201201.dat", "inputs/waxian_eps_201201201.dat", "inputs/waxian_del_201201201.dat", "inputs/BP_vel.dat", "inputs/BP_epsilon.dat", "inputs/BP_delta.dat", "inputs/BP_theta.dat", "inputs/thrust_vel_711_300.dat", "inputs/thrust_epsilon_711_300.dat", "inputs/thrust_delta_711_300.dat", "inputs/thrust_theta_711_300.dat", "inputs/make_models.py --3d (generated, not committed)"]              # list of test data sets
   may_leave_host: true
 machine:
   shared: true
@@ -95,7 +95,7 @@ answered:
   optimization.gain_is_acceptance: "Konstantin Kolchin, 28 November 2026: yes, a measured gain is required"
   confidentiality.external_llm: "Konstantin Kolchin, 28 November 2026: yes"
   confidentiality.rented_machine: "Konstantin Kolchin, 28 November 2026: yes"
-  data.sets: "Konstantin Kolchin, 30 November 2026: option 1, keep pin 8ff789c and take the three waxian grids from fork commit 68c72de as inputs/, see notes/inputs.md"
+  data.sets: "Konstantin Kolchin, 30 November 2026: option 1, keep pin 8ff789c and take the three waxian grids from fork commit 68c72de as inputs/, see notes/inputs.md; Konstantin Kolchin, 30 November 2026: added the four BP grids for tti2d_acousticRTM, copied by the agent from C:/Users/KonKolchin/AppData/Local/Temp/rtm-cpu/bp on the owner's instruction; Konstantin Kolchin, 30 November 2026: answer (a), synthetic grids from inputs/make_models.py for tti2d_acousticFD, tti2d_elasticFD, vti3Dfd, vti3Drtm; values proposed by the agent and confirmed by Konstantin Kolchin on 30 November 2026 (answer yes), see notes/scope-proposal.md"
   data.may_leave_host: "Konstantin Kolchin, 28 November 2026: yes"
   machine.shared: "Konstantin Kolchin, 28 November 2026: yes"
   machine.sudo: "Konstantin Kolchin, 29 November 2026: yes, sudo may be used"

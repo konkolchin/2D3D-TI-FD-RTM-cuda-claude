@@ -1,0 +1,10 @@
+# work/ is disposable: trees, builds and scratch copies are re-made from pins.
+work/
+# A failing reference_freeze run's report on the working tree; the next pass removes it.
+evidence/reference_freeze-env.json
+__pycache__/
+*.pyc
+# Secrets never enter git. The template that names the variables does.
+.env
+.env.*
+!.env.template
