@@ -1,8 +1,8 @@
 #!/usr/bin/env python3.10
 """Synthetic model grids for the four programs whose inputs upstream does not ship.
 
-PROVISIONAL (notes/scope-proposal.md): proposed by the agent and accepted by
-K.V. Kolchin on 30 November 2026 (answer "a"); the values are the agent's.
+Confirmed (notes/scope-proposal.md): proposed by the agent, accepted by K.V. Kolchin
+on 30 November 2026 (answer "a"), values confirmed the same day (answer "yes").
 
 The grids test only that the HIP port reproduces CUDA on the same input. They
 are not geology. Every file is little-endian float32, laid out exactly as the

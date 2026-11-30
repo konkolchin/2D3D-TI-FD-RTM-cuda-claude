@@ -3,8 +3,8 @@
 
     test_runner.py TREE --out FILE [--repeat N] [--target T]
 
-Upstream ships no test suite. PROVISIONAL (notes/scope-proposal.md, the owner
-decides): the tests are the seven cases of cases.py (the six programs;
+Upstream ships no test suite. Confirmed by K.V. Kolchin on 30 November 2026
+(notes/scope-proposal.md): the tests are the seven cases of cases.py (the six programs;
 vti2d_FD_RTM twice, kind=1 and kind=2), one test per case, run on the GPU with
 the build adapter's programs. A test PASSES when its
 program exits 0, reports no input it could not open, writes at least one .dat

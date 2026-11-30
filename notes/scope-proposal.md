@@ -17,3 +17,12 @@
     (worst case vti3Drtm, Courant 0.414). Note vti3Dfd multiplies epsilon and
     delta by 0 when it reads them, so it runs isotropic whatever the file says.
   Confirmed by K.V. Kolchin on 30 November 2026 (answer "yes").
+
+- **The library's tests** (adapters/test_runner.py). Upstream ships no test
+  suite. The tests are the seven cases of adapters/cases.py (the six programs;
+  vti2d_FD_RTM twice, kind=1 and kind=2), one test per case, id `cases/<id>`.
+  A test passes when its program exits 0, reports no input it could not open,
+  writes at least one .dat output, and every value it wrote is finite.
+  Agreement with CUDA is judged by the reference gate, not by these tests.
+  Confirmed by K.V. Kolchin on 30 November 2026 (answer "yes, the seven cases
+  are counted as the library's tests").
