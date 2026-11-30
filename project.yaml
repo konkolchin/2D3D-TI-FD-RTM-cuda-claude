@@ -81,6 +81,7 @@ test_surface:
   - "**/expected*"
   - "**/reference*"
   - "**/*.ref"
+  - "**/*.dat"
 selftest:
   cases:
     - {id: cpu-only, kind: cpu_only, gate: provenance}

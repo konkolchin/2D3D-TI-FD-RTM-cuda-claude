@@ -9,7 +9,8 @@ the patch(es) under patches/, and refs_inputs/ (the committed grids). This:
   2. applies every DIR/patches/*.patch in order with `git apply` (strict);
   3. builds the six programs with upstream's own Makefile and NVCC, unmodified;
   4. builds the metrics tool with gcc;
-  5. runs every case of cases.py with only GPU-UUID visible (CUDA_VISIBLE_DEVICES);
+  5. runs every case of the patched tree's tests/cases.json with only GPU-UUID visible
+     (CUDA_VISIBLE_DEVICES);
   6. prints one JSON document on stdout: the facts of the host and every case's metrics.
 Exit 0 done; 1 a program started and failed; 2 could not run.
 """
@@ -72,7 +73,7 @@ def main():
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=a.gpu, CUDA_DEVICE_ORDER="PCI_BUS_ID")
     results = []
     try:
-        for c in cases.CASES:
+        for c in cases.load_cases(src):
             results.append(cases.run_case(c, bindir, stage / "runs", staged, bindir / "metrics", env))
     except cases.RunFailed as e:
         print("RUN FAILED: %s" % e, file=sys.stderr)

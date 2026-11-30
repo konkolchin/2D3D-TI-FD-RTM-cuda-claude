@@ -1,4 +1,6 @@
-"""The target computation of this project: seven runs of the six programs, and how to judge them.
+"""The target computation of this project: the runs of the six programs, and how to judge them.
+
+The list of runs (seven: vti2d_FD_RTM twice) is the tree's tests/cases.json (load_cases).
 
 Loaded by path (never imported by name: the adapters run under `python -I`).
 Used on the AMD host by the reference/test_runner adapters and on the CUDA
@@ -25,18 +27,14 @@ NBLOCKS = 16
 REL_TOL = 0.01          # the owner's 1% (scope.yaml correctness.tolerances)
 FLOOR = 0.1             # a block under FLOOR x the file's block-RMS is judged absolutely (see expected_metrics)
 
-# The shot counts: patch 0001 (adapters/prefreeze/, then patches/) adds ns= to the three
-# programs whose upstream counts are 340, 350 and 625. The owner chose ns=1 on 30 November 2026.
-CASES = [
-    {"id": "tti2d_acousticFD", "bin": "tti2d_acousticFD", "args": [], "inputs": "thrust"},
-    {"id": "tti2d_elasticFD", "bin": "tti2d_elasticFD", "args": ["ns=1"], "inputs": "thrust"},
-    {"id": "tti2d_acousticRTM", "bin": "tti2d_acousticRTM", "args": ["ns=1"], "inputs": "bp"},
-    {"id": "vti2d_FD", "bin": "vti2d_FD_RTM", "args": ["kind=1"], "inputs": "waxian2d"},
-    {"id": "vti2d_RTM", "bin": "vti2d_FD_RTM", "args": ["kind=2"], "inputs": "waxian2d"},
-    {"id": "vti3Dfd", "bin": "vti3Dfd", "args": [], "inputs": "waxian3d_301"},
-    {"id": "vti3Drtm", "bin": "vti3Drtm", "args": ["ns=1"], "inputs": "waxian3d_201"},
-]
-BINARIES = sorted({c["bin"] for c in CASES})
+# The six programs upstream's Makefile builds (TARGETS at the pinned commit).
+BINARIES = ["tti2d_acousticFD", "tti2d_acousticRTM", "tti2d_elasticFD", "vti2d_FD_RTM", "vti3Dfd", "vti3Drtm"]
+
+# The cases themselves live IN THE LIBRARY TREE, at tests/cases.json, added by patch 0002
+# (adapters/prefreeze/, then patches/): the owner's decision of 30 November 2026, so that the
+# weakening gate's fence (**/tests/**) covers the list of what is tested. Both sides read the
+# list from the patched tree: the CUDA reference (refcuda.py) and the AMD runs.
+CASES_FILE = "tests/cases.json"
 
 # Every input file, by set: (name in the run directory, where it comes from, sha256).
 # "refs": committed under refs/inputs/ (frozen). "gen": written by make_models.py (2d or 3d).
@@ -77,6 +75,30 @@ class CouldNotRun(Exception):
 
 class RunFailed(Exception):
     """exit 1: the program under test started and failed."""
+
+
+def load_cases(tree):
+    """The cases of the tree's tests/cases.json, checked. CouldNotRun if absent or malformed."""
+    p = Path(tree) / CASES_FILE
+    if not p.is_file():
+        raise CouldNotRun("no %s in the tree %s: patch 0002 adds it" % (CASES_FILE, tree))
+    try:
+        doc = json.loads(p.read_text())
+        cases = doc["cases"]
+    except (ValueError, KeyError, TypeError) as e:
+        raise CouldNotRun("%s is not a case list: %s" % (p, e))
+    seen = set()
+    for c in cases:
+        ok = (isinstance(c, dict) and set(c) == {"id", "bin", "args", "inputs"}
+              and isinstance(c["id"], str) and c["id"] and c["id"] not in seen
+              and c["bin"] in BINARIES and c["inputs"] in INPUTS
+              and isinstance(c["args"], list) and all(isinstance(x, str) for x in c["args"]))
+        if not ok:
+            raise CouldNotRun("%s: bad case %r" % (p, c))
+        seen.add(c["id"])
+    if not cases:
+        raise CouldNotRun("%s lists no case" % p)
+    return cases
 
 
 def sha256(path):

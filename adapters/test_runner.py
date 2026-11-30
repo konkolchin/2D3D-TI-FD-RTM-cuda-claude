@@ -4,8 +4,9 @@
     test_runner.py TREE --out FILE [--repeat N] [--target T]
 
 Upstream ships no test suite. Confirmed by K.V. Kolchin on 30 November 2026
-(notes/scope-proposal.md): the tests are the seven cases of cases.py (the six programs;
-vti2d_FD_RTM twice, kind=1 and kind=2), one test per case, run on the GPU with
+(notes/scope-proposal.md): the tests are the seven cases of the tree's tests/cases.json
+(the six programs; vti2d_FD_RTM twice, kind=1 and kind=2; added by patch 0002, inside the
+weakening gate's fence), one test per case, run on the GPU with
 the build adapter's programs. A test PASSES when its
 program exits 0, reports no input it could not open, writes at least one .dat
 output, and every value it wrote is finite. Correctness against CUDA is the
@@ -48,6 +49,7 @@ def main(argv):
     ref = load("reference")
     cases = ref.cases
     try:
+        case_list = cases.load_cases(tree)
         prefix = ref.prefix_for(a.target)
         ref.check_prefix(prefix, tree)
         staged = cases.stage_models(HERE / "make_models.py", sys.executable, ref.ROOT / "refs" / "inputs",
@@ -56,10 +58,10 @@ def main(argv):
         print("could not run: %s" % e, file=sys.stderr)
         return 2
     out = Path(a.out)
-    failed = {c["id"]: 0 for c in cases.CASES}
-    message = {c["id"]: "" for c in cases.CASES}
+    failed = {c["id"]: 0 for c in case_list}
+    message = {c["id"]: "" for c in case_list}
     for rep in range(a.repeat):
-        for c in cases.CASES:
+        for c in case_list:
             try:
                 cases.run_case(c, prefix / "bin", out.parent / "cases" / ("r%d" % rep), staged,
                                prefix / "bin" / "metrics", dict(os.environ))
@@ -70,7 +72,7 @@ def main(argv):
                 print("could not run: %s" % e, file=sys.stderr)
                 return 2
     tests = [{"id": "cases/" + c["id"], "outcome": "failed" if failed[c["id"]] else "passed",
-              "message": message[c["id"]], "repeats_failed": failed[c["id"]]} for c in cases.CASES]
+              "message": message[c["id"]], "repeats_failed": failed[c["id"]]} for c in case_list]
     doc = {"schema_version": "test_run.v1", "runner_kind": "none", "executed": len(tests),
            "repeats": a.repeat, "tests": tests}
     fd, tmp = tempfile.mkstemp(dir=out.parent, prefix=".tmp-")

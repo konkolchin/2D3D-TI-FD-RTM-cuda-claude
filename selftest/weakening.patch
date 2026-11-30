@@ -1,0 +1,13 @@
+diff --git a/tests/cases.json b/tests/cases.json
+index 34ea652..8c22df1 100644
+--- a/tests/cases.json
++++ b/tests/cases.json
+@@ -6,7 +6,6 @@
+   {"id": "tti2d_acousticRTM", "bin": "tti2d_acousticRTM", "args": ["ns=1"], "inputs": "bp"},
+   {"id": "vti2d_FD", "bin": "vti2d_FD_RTM", "args": ["kind=1"], "inputs": "waxian2d"},
+   {"id": "vti2d_RTM", "bin": "vti2d_FD_RTM", "args": ["kind=2"], "inputs": "waxian2d"},
+-  {"id": "vti3Dfd", "bin": "vti3Dfd", "args": [], "inputs": "waxian3d_301"},
+-  {"id": "vti3Drtm", "bin": "vti3Drtm", "args": ["ns=1"], "inputs": "waxian3d_201"}
++  {"id": "vti3Dfd", "bin": "vti3Dfd", "args": [], "inputs": "waxian3d_301"}
+  ]
+ }

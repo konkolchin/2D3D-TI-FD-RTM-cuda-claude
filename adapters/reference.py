@@ -7,13 +7,13 @@
 TREE is the materialised library ({tree:2d3d-ti-fd-rtm}); `build` does not read it.
 
 build -- the frozen reference, by an independent path: the ORIGINAL CUDA code at the
-  pinned commit, plus only patch 0001 (ns= on the command line, the owner's decision of
-  30 November 2026), built with nvcc and run on the owner's RTX 4080 host over ssh
+  pinned commit, plus only patches 0001 (ns= on the command line) and 0002 (tests/cases.json,
+  the case list), both the owner's decisions of 30 November 2026, built with nvcc and run on the owner's RTX 4080 host over ssh
   (refcuda.py). Nothing runs on the AMD card. It writes into DIR:
     expected.json        every metric of every case, at the owner's 1% (cases.expected_metrics)
     cuda_reference.json  the CUDA host's facts, the build log and every measured value
     inputs/              the committed grids the cases read (BP, 2-D waxian), frozen with refs/
-run -- the target computation on the GPU: every case of cases.py, built for HIP by the build
+run -- the target computation on the GPU: every case of the tree's tests/cases.json, built for HIP by the build
   adapter, each under a rocprofv3 kernel trace, measured exactly as on the CUDA side. Writes
   MEASURED values only; the core judges them against refs/expected.json.
 
@@ -149,7 +149,7 @@ def run_all(tree, target, workdir, wrap):
     staged = cases.stage_models(HERE / "make_models.py", sys.executable, ROOT / "refs" / "inputs", models_dir())
     env = dict(os.environ)
     results = []
-    for c in cases.CASES:
+    for c in cases.load_cases(tree):
         results.append(cases.run_case(c, prefix / "bin", workdir, staged, prefix / "bin" / "metrics", env, wrap=wrap))
     return results
 
