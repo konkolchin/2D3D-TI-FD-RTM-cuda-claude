@@ -10,7 +10,7 @@ per_work_unit:
 per_project:                # totals across all work units
   max_iterations: 20
   max_wall_clock_s: 20000
-  max_patch_count: 20
+  max_patch_count: 40
   max_diff_lines: 6000
 # Optional, read by the pre-push hook only (defaults 8 MiB / 64 MiB):
 # push:
