@@ -53,7 +53,7 @@ confidentiality:
   external_llm: true      # may code and data go to an external LLM provider
   rented_machine: true    # may code and data go to a rented machine
 data:
-  sets: ["models/anisotropic/waxian_vel_201201201.dat", "models/anisotropic/waxian_eps_201201201.dat", "models/anisotropic/waxian_del_201201201.dat"]              # list of test data sets
+  sets: ["inputs/waxian_vel_201201201.dat", "inputs/waxian_eps_201201201.dat", "inputs/waxian_del_201201201.dat"]              # list of test data sets
   may_leave_host: true
 machine:
   shared: true
@@ -95,7 +95,7 @@ answered:
   optimization.gain_is_acceptance: "Konstantin Kolchin, 28 November 2026: yes, a measured gain is required"
   confidentiality.external_llm: "Konstantin Kolchin, 28 November 2026: yes"
   confidentiality.rented_machine: "Konstantin Kolchin, 28 November 2026: yes"
-  data.sets: "Konstantin Kolchin, 28 November 2026: accepted the proposal, the waxian models in models/anisotropic checked against reference/cpu"
+  data.sets: "Konstantin Kolchin, 30 November 2026: option 1, keep pin 8ff789c and take the three waxian grids from fork commit 68c72de as inputs/, see notes/inputs.md"
   data.may_leave_host: "Konstantin Kolchin, 28 November 2026: yes"
   machine.shared: "Konstantin Kolchin, 28 November 2026: yes"
   machine.sudo: "Konstantin Kolchin, 29 November 2026: yes, sudo may be used"
