@@ -1,0 +1,68 @@
+diff --git a/Makefile.hip b/Makefile.hip
+new file mode 100644
+index 0000000..3bdcf5c
+--- /dev/null
++++ b/Makefile.hip
+@@ -0,0 +1,35 @@
++# HIP build of the six programs, for AMD GPUs (ROCm).
++#   make -f Makefile.hip OFFLOAD_ARCH=gfx1100 all
++# Each CUDA source is translated with hipify-perl at build time; the .hip files are
++# intermediate and removed after the build, so the source tree is left as it was.
++HIPCC ?= hipcc
++HIPIFY ?= hipify-perl
++OFFLOAD_ARCH ?= gfx1100
++HIPFLAGS := -O3 -Wno-unused-result --offload-arch=$(OFFLOAD_ARCH)
++
++TARGETS := tti2d_acousticFD tti2d_acousticRTM tti2d_elasticFD vti2d_FD_RTM vti3Dfd vti3Drtm
++SOURCES := Toa_gpu_2dtti_fd_1orderfunction Toa_gpu_2dtti_rtm_adcigs_1orderfunciton \
++           Toa_gpu_2dtti_fd_elastic Toa_gpu2DvtiFdRtmAdcigsLaplace \
++           Toa_gpu_3dvti_fd_1orderfunciton Toa_gpu_3dvti_rtm_adcigs_1orderfunction
++
++all: $(TARGETS)
++
++tti2d_acousticFD: Toa_gpu_2dtti_fd_1orderfunction.hip
++tti2d_acousticRTM: Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.hip
++tti2d_elasticFD: Toa_gpu_2dtti_fd_elastic.hip
++vti2d_FD_RTM: Toa_gpu2DvtiFdRtmAdcigsLaplace.hip
++vti3Dfd: Toa_gpu_3dvti_fd_1orderfunciton.hip
++vti3Drtm: Toa_gpu_3dvti_rtm_adcigs_1orderfunction.hip
++
++.INTERMEDIATE: $(addsuffix .hip,$(SOURCES))
++
++%.hip: %.cu
++	$(HIPIFY) $< > $@.tmp && mv $@.tmp $@
++
++$(TARGETS):
++	$(HIPCC) $(HIPFLAGS) -o $@ $<
++
++clean:
++	rm -f $(TARGETS) *.hip *.hip.tmp
++
++.PHONY: all clean
+diff --git a/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu b/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
+index f84b703..83a6e99 100644
+--- a/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
++++ b/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
+@@ -49,19 +49,19 @@ void print_error(const char *message)
+ void print_warning(const char *message)
+ {
+     if(message )
+-        printf(ANSI_YELLOW "  [Warning]  "ANSI_RESET "%s",message);
++        printf(ANSI_YELLOW "  [Warning]  " ANSI_RESET "%s",message);
+ }
+ /*printf info message*/
+ void print_info(const char *message)
+ {
+     if(message )
+-        printf(ANSI_CYAN "     [Info]  "ANSI_RESET "%s", message);
++        printf(ANSI_CYAN "     [Info]  " ANSI_RESET "%s", message);
+ }
+ /*print success message*/
+ void print_success(const char* message)
+ {
+     if(message )
+-        printf(ANSI_GREEN "  [Success]  "ANSI_RESET "%s", message);
++        printf(ANSI_GREEN "  [Success]  " ANSI_RESET "%s", message);
+ }
+ #ifdef pi
+ #pragma message("Already define pi !!!")
