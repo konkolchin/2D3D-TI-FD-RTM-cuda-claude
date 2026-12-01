@@ -41,3 +41,11 @@
   change to what is computed). The CUDA reference is upstream + 0001 + 0002 +
   0003, and so is the AMD side.
   Confirmed by K.V. Kolchin on 1 December 2026 (answer "Add fix patch 0003").
+
+- **The anchor, the tolerances and the test-surface inventory.** refs_commit
+  6aa8db5351223705166b84516623f22e42e434c3, sums_sha256
+  b256475c9ef8e66c7d5f71b050e51212a9dc3a89f1c9d5e7d40d464a0571843a; 421 frozen
+  quantities (25 exact lengths, 352 at rel 1%, 44 at the absolute floor, all
+  44 flagged GENEROUS by the freeze); notes/test-surface.md. Pushed to the
+  public origin with the BP grids on the owner's word.
+  Approved by K.V. Kolchin on 1 December 2026 ("yes, I approve 1 and 2").
