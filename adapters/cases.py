@@ -31,7 +31,7 @@ FLOOR = 0.1             # a block under FLOOR x the file's block-RMS is judged a
 BINARIES = ["tti2d_acousticFD", "tti2d_acousticRTM", "tti2d_elasticFD", "vti2d_FD_RTM", "vti3Dfd", "vti3Drtm"]
 
 # The cases themselves live IN THE LIBRARY TREE, at tests/cases.json, added by patch 0002
-# (patches/2d3d-ti-fd-rtm/): the owner's decision of 30 November 2026, so that the
+# (adapters/prefreeze/, then patches/): the owner's decision of 30 November 2026, so that the
 # weakening gate's fence (**/tests/**) covers the list of what is tested. Both sides read the
 # list from the patched tree: the CUDA reference (refcuda.py) and the AMD runs.
 CASES_FILE = "tests/cases.json"

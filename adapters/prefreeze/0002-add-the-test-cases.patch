@@ -1,0 +1,18 @@
+diff --git a/tests/cases.json b/tests/cases.json
+new file mode 100644
+index 0000000..34ea652
+--- /dev/null
++++ b/tests/cases.json
+@@ -0,0 +1,12 @@
++{
++ "about": "The library's tests (owner's decision, 30 November 2026): one run per case, in its own directory with copies of its inputs. A case passes when the program exits 0, opens every input, writes at least one .dat output and every value written is finite. Agreement with the CUDA reference is judged separately, per output file: length, L2 norm, max |x| and 16 region L2 norms at 1%.",
++ "cases": [
++  {"id": "tti2d_acousticFD", "bin": "tti2d_acousticFD", "args": [], "inputs": "thrust"},
++  {"id": "tti2d_elasticFD", "bin": "tti2d_elasticFD", "args": ["ns=1"], "inputs": "thrust"},
++  {"id": "tti2d_acousticRTM", "bin": "tti2d_acousticRTM", "args": ["ns=1"], "inputs": "bp"},
++  {"id": "vti2d_FD", "bin": "vti2d_FD_RTM", "args": ["kind=1"], "inputs": "waxian2d"},
++  {"id": "vti2d_RTM", "bin": "vti2d_FD_RTM", "args": ["kind=2"], "inputs": "waxian2d"},
++  {"id": "vti3Dfd", "bin": "vti3Dfd", "args": [], "inputs": "waxian3d_301"},
++  {"id": "vti3Drtm", "bin": "vti3Drtm", "args": ["ns=1"], "inputs": "waxian3d_201"}
++ ]
++}

@@ -1,0 +1,13 @@
+diff --git a/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu b/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
+index 3a769a0..f84b703 100644
+--- a/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
++++ b/Toa_gpu2DvtiFdRtmAdcigsLaplace.cu
+@@ -865,7 +865,7 @@ void adcigs_smiled(int nx,
+     int ix,iz,ia,id,ido;
+     float *temp;
+ 
+-    temp = (float*)malloc(nz*nx/dAdcigs*nangle*sizeof(float));
++    temp = (float*)malloc((((nx - 1) / dAdcigs) + 1) * nangle * nz * sizeof(float));   /* nx/dAdcigs held one column too few */
+ 
+     for (ix=0; ix<nx; ix++)  {
+         for (ia=0; ia<nangle; ia++)  {

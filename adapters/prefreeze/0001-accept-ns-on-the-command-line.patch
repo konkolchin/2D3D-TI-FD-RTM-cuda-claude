@@ -1,0 +1,39 @@
+diff --git a/Toa_gpu_2dtti_fd_elastic.cu b/Toa_gpu_2dtti_fd_elastic.cu
+index 67b00df..5ffcffa 100644
+--- a/Toa_gpu_2dtti_fd_elastic.cu
++++ b/Toa_gpu_2dtti_fd_elastic.cu
+@@ -336,6 +336,8 @@ int main(int argc,char *argv[])
+     dt=0.0005;
+ 
+     ns=350;
++    for (int ia = 1; ia < argc; ia++) sscanf(argv[ia], "ns=%d", &ns);
++    if (ns < 1) { puts("ns=<positive integer> expected"); exit(1); }
+     fs=nx/ns/2;
+     ds=nx/ns;
+     zs=0;
+diff --git a/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu b/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
+index e7a829c..bf906fb 100644
+--- a/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
++++ b/Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu
+@@ -602,6 +602,8 @@ int main(int argc,char *argv[])
+     dt=0.0005;
+ 
+     ns=340;
++    for (int ia = 1; ia < argc; ia++) sscanf(argv[ia], "ns=%d", &ns);
++    if (ns < 1) { puts("ns=<positive integer> expected"); exit(1); }
+     fs=nx/ns/2;
+     ds=nx/ns;
+     zs=1;
+diff --git a/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu b/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
+index c3204ec..2cd232e 100644
+--- a/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
++++ b/Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu
+@@ -741,6 +741,8 @@ int main(int argc,char *argv[])
+     dt=0.0005;
+ 
+     ns=625;          nsx=25;
++    for (int ia = 1; ia < argc; ia++) sscanf(argv[ia], "ns=%d", &ns);
++    if (ns < 1) { puts("ns=<positive integer> expected"); exit(1); }
+     // fsx=nx/nsx/2;    dsx=nx/nsx;
+     // fsy=ny/(ns/nsx)/2;    dsy=ny/(ns/nsx);
+     fsx=4;//nx/ns/2;

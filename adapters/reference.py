@@ -75,8 +75,7 @@ def build(out):
         for f in ("cases.py", "refcuda.py", "make_models.py", "metrics.c"):
             shutil.copy(HERE / f, local / f)
         (local / "patches").mkdir()
-        # Only the three patches the frozen reference was built with (never the port's own).
-        for p in sorted((ROOT / "patches" / "2d3d-ti-fd-rtm").glob("000[123]-*.patch")):
+        for p in sorted((HERE / "prefreeze").glob("*.patch")):
             shutil.copy(p, local / "patches" / p.name)
         (local / "refs_inputs").mkdir()
         for key in ("bp", "waxian2d"):
