@@ -1,0 +1,51 @@
+{
+  "block": "reference_freeze",
+  "class": "none",
+  "code_sha": "unknown",
+  "gate": "reference_freeze",
+  "host_fingerprint": {
+    "interpreter": {
+      "executable": "/usr/bin/python3.10",
+      "prefix": "/usr",
+      "version": "3.10.12"
+    }
+  },
+  "input_hashes": [
+    "b256475c9ef8e66c7d5f71b050e51212a9dc3a89f1c9d5e7d40d464a0571843a"
+  ],
+  "payload": {
+    "budgets_hash": "sha256:4f6ea42f6f2637a568a8e0621bf17771bb970a5b9afa601d4a4eda1e43419714",
+    "core_commit": "e6e5fab119854331a3cd43134fa1ef0de262bab6",
+    "project_hash": "sha256:dbb61fa2d584573322f89a8de797120a9398ed6d2f81e88f1b3c8f9981e578b8",
+    "project_keys_hash": {
+      "adapters.build": "sha256:1c964822b0480a5552d5564376579770a15a292afc9a8362f043ed53dde1f743",
+      "adapters.provenance": "sha256:c1e6a3cc68e99b67e5df8fcf414d44b46d6550cd6967e64726aa4ffeae87726b",
+      "adapters.reference": "sha256:bf32d64e9a649de4b7438256f228ba966fbb1d9a2388ffa92224445e75963200",
+      "adapters.test_runner": "sha256:073fd430bbe29b4d0ed2d3817657bb4ca5fed0845505a726118115f4708f213e",
+      "components": "sha256:54d50e9b0fb6db730fc419d0b53d30bbc37397fb65d2f30a4f97916853844b16",
+      "layers": "sha256:27433a5d4c285d659c2917c3add471dd64b195f1d47c18f69e076bfde068a275",
+      "name": "sha256:21021e9d0d2c06a9df13b8e5abf3aae0b9813271da0b225fbf83c9008e00ba86",
+      "schema_version": "sha256:09b63aacb6169b53db262160ae18929814a479ebac9e6725e459a33b1db0da23",
+      "selftest": "sha256:367e5c4b1a089c40756da77ed008521e6e37e5606743a395d9a89a4e9c111e10",
+      "targets": "sha256:a106a31484bfd28e2728d779c0e94d0b1f7ed6888e7cd5fb10add5b867018048",
+      "test_surface": "sha256:70497ee488ebd07c2bda791419e0a44702461b9617a4117bbc62bf320291ee4d"
+    },
+    "recipe_hash_at_freeze": "74e7f3f2535fc08c5834eab047df9f62c53c6df51f345ee748432eb3fc0c64e9",
+    "refs_commit": "6aa8db5351223705166b84516623f22e42e434c3",
+    "scope_hash": "sha256:d7bb4d9ae96f22d9074426b43652a3418d2d4cabfdd4ab6a21cdf6e2f763da70",
+    "sums_sha256": "b256475c9ef8e66c7d5f71b050e51212a9dc3a89f1c9d5e7d40d464a0571843a",
+    "target_profiles_hash": {
+      "gfx1100": "sha256:e59e3d7e9beaa1ce2338c99574563653b3cc975a63a1557816ea9073057dadd6"
+    },
+    "targets_dir": {
+      "kind": "core",
+      "path": null
+    }
+  },
+  "pins_hash": "sha256:1ca0e571b884a8336a2e0c97ec00cc78207f45e69ce8ad8e9b3405870e6361cb",
+  "recipe_hash": "74e7f3f2535fc08c5834eab047df9f62c53c6df51f345ee748432eb3fc0c64e9",
+  "schema_version": "evidence.v2",
+  "status": "pass",
+  "target": "common",
+  "timestamp": "2026-12-01T10:32:20+00:00"
+}
