@@ -26,3 +26,18 @@
   Agreement with CUDA is judged by the reference gate, not by these tests.
   Confirmed by K.V. Kolchin on 30 November 2026 (answer "yes, the seven cases
   are counted as the library's tests").
+
+- **The case list lives in the tree** (patch 0002, `tests/cases.json`), inside
+  the weakening gate's fence (`**/tests/**`); the selftest's weakening patch
+  deletes one case from it. Patch 0002 touches the fence once, so the owner
+  records `approve_test_surface_change` for it after the freeze.
+  Confirmed by K.V. Kolchin on 30 November 2026 (answer "List in tree").
+
+- **Patch 0003: upstream's kind=2 heap overflow is fixed in the reference.**
+  `adcigs_smiled()` in Toa_gpu2DvtiFdRtmAdcigsLaplace.cu sizes its buffer
+  `nz*nx/dAdcigs*nangle` (8 columns at nx=201, dAdcigs=25) but writes 9; the
+  CUDA run aborted with `malloc(): corrupted top size` on 1 December 2026.
+  The fix is the owner's own from fork commit eb44bbd (buffer size only, no
+  change to what is computed). The CUDA reference is upstream + 0001 + 0002 +
+  0003, and so is the AMD side.
+  Confirmed by K.V. Kolchin on 1 December 2026 (answer "Add fix patch 0003").

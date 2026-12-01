@@ -1,0 +1,2531 @@
+{
+ "schema_version": "reference_expected.v1",
+ "metrics": [
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/n",
+   "reference": 480600.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/l2",
+   "reference": 3.753305159660086,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/maxabs",
+   "reference": 0.06550521403551102,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b00",
+   "reference": 5.1080274009454984e-18,
+   "tolerance": 0.0009383262899150215,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b01",
+   "reference": 1.2373748233540848e-06,
+   "tolerance": 0.0009383262899150215,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b02",
+   "reference": 0.5937401107068866,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b03",
+   "reference": 1.5842316575475,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b04",
+   "reference": 1.636813696582751,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b05",
+   "reference": 1.6352275824023537,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b06",
+   "reference": 1.546852046120557,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b07",
+   "reference": 1.4832965908294924,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b08",
+   "reference": 1.129433951046071,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b09",
+   "reference": 0.05755827822160817,
+   "tolerance": 0.0009383262899150215,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b10",
+   "reference": 2.4939219704309577e-09,
+   "tolerance": 0.0009383262899150215,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b11",
+   "reference": 3.16436590846497e-30,
+   "tolerance": 0.0009383262899150215,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b12",
+   "reference": 0,
+   "tolerance": 0.0009383262899150215,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b13",
+   "reference": 0,
+   "tolerance": 0.0009383262899150215,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b14",
+   "reference": 0,
+   "tolerance": 0.0009383262899150215,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_shot_unstable.dat/b15",
+   "reference": 0,
+   "tolerance": 0.0009383262899150215,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/n",
+   "reference": 2240000.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/l2",
+   "reference": 12.865554031897151,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/maxabs",
+   "reference": 0.38516759872436523,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b00",
+   "reference": 4.6726330724367084,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b01",
+   "reference": 0,
+   "tolerance": 0.0032163885079742878,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b02",
+   "reference": 4.830625116803641,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b03",
+   "reference": 7.148443817013134e-22,
+   "tolerance": 0.0032163885079742878,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b04",
+   "reference": 4.789860712295003,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b05",
+   "reference": 1.1981136407409914e-06,
+   "tolerance": 0.0032163885079742878,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b06",
+   "reference": 4.7279003791807925,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b07",
+   "reference": 0.938719759792946,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b08",
+   "reference": 4.275140332979263,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b09",
+   "reference": 2.276622997377451,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b10",
+   "reference": 3.844273805453625,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b11",
+   "reference": 2.5639603434805767,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b12",
+   "reference": 3.216628319423127,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b13",
+   "reference": 2.626350052162018,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b14",
+   "reference": 2.437095768867945,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticFD/thrust_snap_unstable.dat/b15",
+   "reference": 2.486165777123698,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/n",
+   "reference": 2489211.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/l2",
+   "reference": 26590.489932266286,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/maxabs",
+   "reference": 379.3549499511719,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b00",
+   "reference": 10094.064135857687,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b01",
+   "reference": 10004.505215138195,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b02",
+   "reference": 7522.4983048016375,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b03",
+   "reference": 5000.49535250279,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b04",
+   "reference": 3311.316361385631,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b05",
+   "reference": 2526.63576031799,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b06",
+   "reference": 2147.190102179307,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b07",
+   "reference": 2172.6113147018923,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b08",
+   "reference": 2581.166430493679,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b09",
+   "reference": 2283.7657059364674,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b10",
+   "reference": 2670.4831650216815,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b11",
+   "reference": 3765.5882144958955,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b12",
+   "reference": 5618.921160583897,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b13",
+   "reference": 8541.866919228312,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b14",
+   "reference": 11623.70762910096,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_shot_stable.dat/b15",
+   "reference": 11134.006914593097,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/n",
+   "reference": 5010500.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/l2",
+   "reference": 52845.365040165554,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/maxabs",
+   "reference": 885.1434936523438,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b00",
+   "reference": 21275.129845828742,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b01",
+   "reference": 9130.475984246848,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b02",
+   "reference": 20269.430446487273,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b03",
+   "reference": 24285.272690123762,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b04",
+   "reference": 18233.170441821338,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b05",
+   "reference": 21149.99065504206,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b06",
+   "reference": 13644.560108149895,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b07",
+   "reference": 12799.472450690488,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b08",
+   "reference": 10211.130896287721,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b09",
+   "reference": 2305.944814314253,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b10",
+   "reference": 2102.238830141424,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b11",
+   "reference": 1985.1142239763246,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b12",
+   "reference": 994.5977917762528,
+   "tolerance": 13.211341260041388,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b13",
+   "reference": 1907.5873138081618,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b14",
+   "reference": 1875.380894926472,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_elasticFD/thrust_snap_stable.dat/b15",
+   "reference": 388.1105678910128,
+   "tolerance": 13.211341260041388,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/n",
+   "reference": 66410500.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/l2",
+   "reference": 0.15997559641363915,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/maxabs",
+   "reference": 0.049953021109104156,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b00",
+   "reference": 0.0023129739316319507,
+   "tolerance": 3.999389910340979e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b01",
+   "reference": 0.0022929131728195804,
+   "tolerance": 3.999389910340979e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b02",
+   "reference": 0.0017961495641417237,
+   "tolerance": 3.999389910340979e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b03",
+   "reference": 0.004385137317252162,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b04",
+   "reference": 0.007600890058913509,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b05",
+   "reference": 0.012711189199038915,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b06",
+   "reference": 0.02171088436429732,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b07",
+   "reference": 0.06505358599842578,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b08",
+   "reference": 0.14152663247372416,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b09",
+   "reference": 0.0198199287490342,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b10",
+   "reference": 0.013044926015308485,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b11",
+   "reference": 0.003527598987171531,
+   "tolerance": 3.999389910340979e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b12",
+   "reference": 0.005056575027710075,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b13",
+   "reference": 0.001684335250316632,
+   "tolerance": 3.999389910340979e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b14",
+   "reference": 0.0007645211255760215,
+   "tolerance": 3.999389910340979e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_adcigs.dat/b15",
+   "reference": 0.0014924481237570892,
+   "tolerance": 3.999389910340979e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/n",
+   "reference": 1021700.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/l2",
+   "reference": 6625.059127530137,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/maxabs",
+   "reference": 6541.99755859375,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b00",
+   "reference": 258.52957749727506,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b01",
+   "reference": 258.933673054365,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b02",
+   "reference": 259.4424718131006,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b03",
+   "reference": 260.1242765217415,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b04",
+   "reference": 261.0786311957223,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b05",
+   "reference": 262.4313274464387,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b06",
+   "reference": 264.6576222495847,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b07",
+   "reference": 6547.654556722881,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b08",
+   "reference": 270.6755371106885,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b09",
+   "reference": 263.0687016143208,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b10",
+   "reference": 260.8195783889012,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b11",
+   "reference": 259.4831705193399,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b12",
+   "reference": 258.60368724744217,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b13",
+   "reference": 257.9683560770263,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b14",
+   "reference": 257.5000161232254,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_illumination.dat/b15",
+   "reference": 257.1664040511493,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/n",
+   "reference": 1021700.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/l2",
+   "reference": 0.24292804345752875,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/maxabs",
+   "reference": 0.10926349461078644,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b00",
+   "reference": 0.015189334601977753,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b01",
+   "reference": 0.004453433879370664,
+   "tolerance": 6.073201086438219e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b02",
+   "reference": 0.007840570874968072,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b03",
+   "reference": 0.024231479725256598,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b04",
+   "reference": 0.036207695764647815,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b05",
+   "reference": 0.029381667565972963,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b06",
+   "reference": 0.026855660559198306,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b07",
+   "reference": 0.12901901847149466,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b08",
+   "reference": 0.18877035257510016,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b09",
+   "reference": 0.032246069306755124,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b10",
+   "reference": 0.035967995142763866,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b11",
+   "reference": 0.019125987254651824,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b12",
+   "reference": 0.006690778611743783,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b13",
+   "reference": 0.004091477135945336,
+   "tolerance": 6.073201086438219e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b14",
+   "reference": 0.0034431318663242644,
+   "tolerance": 6.073201086438219e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_migration.dat/b15",
+   "reference": 0.012904108031584012,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/n",
+   "reference": 15301700.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/l2",
+   "reference": 0.6494566874757297,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/maxabs",
+   "reference": 0.005502358078956604,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b00",
+   "reference": 0.2735831536741107,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b01",
+   "reference": 0.21706060478496517,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b02",
+   "reference": 0.17513209419252912,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b03",
+   "reference": 0.14547774805401428,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b04",
+   "reference": 0.12410643044185088,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b05",
+   "reference": 0.10999499939233895,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b06",
+   "reference": 0.1010256450762052,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b07",
+   "reference": 0.09961123774290481,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b08",
+   "reference": 0.10143529422415203,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b09",
+   "reference": 0.10223302717487094,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b10",
+   "reference": 0.10858120113122251,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b11",
+   "reference": 0.12095515563703364,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b12",
+   "reference": 0.1395250864205655,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b13",
+   "reference": 0.16664566385385865,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b14",
+   "reference": 0.20264426227619153,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_shot_cal.dat/b15",
+   "reference": 0.25475982383928103,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "tti2d_acousticRTM/BP_snap.dat/n",
+   "reference": 0.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/n",
+   "reference": 40401.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/l2",
+   "reference": 71163769.19965196,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/maxabs",
+   "reference": 30223204,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b00",
+   "reference": 4112777.3133558137,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b01",
+   "reference": 30903128.999912098,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b02",
+   "reference": 4725000.147464875,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b03",
+   "reference": 4890143.188605421,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b04",
+   "reference": 31014959.57792449,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b05",
+   "reference": 5482348.394804204,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b06",
+   "reference": 5013777.928115497,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b07",
+   "reference": 31023703.018090505,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b08",
+   "reference": 5842030.023633173,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b09",
+   "reference": 5083771.5218117805,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b10",
+   "reference": 6214701.094798079,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b11",
+   "reference": 30876346.995177858,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b12",
+   "reference": 4790177.746127157,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b13",
+   "reference": 4882866.206290509,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b14",
+   "reference": 30877188.661549877,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/illumination.dat/b15",
+   "reference": 3794508.540307407,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/n",
+   "reference": 2011005.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/l2",
+   "reference": 664.6511778071417,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/maxabs",
+   "reference": 5.310378074645996,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b00",
+   "reference": 189.70816145901392,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b01",
+   "reference": 160.43187527520945,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b02",
+   "reference": 156.21236762011102,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b03",
+   "reference": 163.15417037477198,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b04",
+   "reference": 180.53758239533087,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b05",
+   "reference": 159.1432430664198,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b06",
+   "reference": 155.2553668344221,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b07",
+   "reference": 169.79131354226755,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b08",
+   "reference": 173.93815284166365,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b09",
+   "reference": 155.8479607011978,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b10",
+   "reference": 153.10887763118373,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b11",
+   "reference": 178.81832084226698,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b12",
+   "reference": 163.86484997010604,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b13",
+   "reference": 150.39888033653344,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b14",
+   "reference": 153.66725257878417,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_FD/shot.dat/b15",
+   "reference": 187.38141167996665,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/n",
+   "reference": 2828070.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/l2",
+   "reference": 1.8248782834160895,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/maxabs",
+   "reference": 0.18401382863521576,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b00",
+   "reference": 0.557827656950963,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b01",
+   "reference": 0.5186159624076672,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b02",
+   "reference": 0.4289059722887391,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b03",
+   "reference": 0.512500206603938,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b04",
+   "reference": 0.4803828460594111,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b05",
+   "reference": 0.3390699019401698,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b06",
+   "reference": 0.38926481087112536,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b07",
+   "reference": 0.4330389999463184,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b08",
+   "reference": 0.35936652321819923,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b09",
+   "reference": 0.4292663247474755,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b10",
+   "reference": 0.5652745768110632,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b11",
+   "reference": 0.23062333637992113,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b12",
+   "reference": 0.3869253602547193,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b13",
+   "reference": 0.5707751359240998,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b14",
+   "reference": 0.6323849244151492,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/adcigs.dat/b15",
+   "reference": 0.23895871738035296,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/n",
+   "reference": 40401.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/l2",
+   "reference": 71163769.19965196,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/maxabs",
+   "reference": 30223204,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b00",
+   "reference": 4112777.3133558137,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b01",
+   "reference": 30903128.999912098,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b02",
+   "reference": 4725000.147464875,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b03",
+   "reference": 4890143.188605421,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b04",
+   "reference": 31014959.57792449,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b05",
+   "reference": 5482348.394804204,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b06",
+   "reference": 5013777.928115497,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b07",
+   "reference": 31023703.018090505,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b08",
+   "reference": 5842030.023633173,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b09",
+   "reference": 5083771.5218117805,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b10",
+   "reference": 6214701.094798079,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b11",
+   "reference": 30876346.995177858,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b12",
+   "reference": 4790177.746127157,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b13",
+   "reference": 4882866.206290509,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b14",
+   "reference": 30877188.661549877,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/illumination.dat/b15",
+   "reference": 3794508.540307407,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/n",
+   "reference": 40401.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/l2",
+   "reference": 1.7807646229348395,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/maxabs",
+   "reference": 0.4664313793182373,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b00",
+   "reference": 0.40013351214998605,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b01",
+   "reference": 0.7770411967690927,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b02",
+   "reference": 0.3384889692258659,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b03",
+   "reference": 0.12962493642673936,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b04",
+   "reference": 0.6610405232213803,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b05",
+   "reference": 0.20385314530947538,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b06",
+   "reference": 0.12481912922945303,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b07",
+   "reference": 0.5092275480528823,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b08",
+   "reference": 0.3902019195887894,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b09",
+   "reference": 0.12509742045490124,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b10",
+   "reference": 0.47910560349178033,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b11",
+   "reference": 0.33899828577175467,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b12",
+   "reference": 0.09232623616735051,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b13",
+   "reference": 0.498120095011094,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b14",
+   "reference": 0.8618547461941193,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/migration.dat/b15",
+   "reference": 0.10301413372740177,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/n",
+   "reference": 2011005.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/l2",
+   "reference": 664.6511778071417,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/maxabs",
+   "reference": 5.310378074645996,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b00",
+   "reference": 189.70816145901392,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b01",
+   "reference": 160.43187527520945,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b02",
+   "reference": 156.21236762011102,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b03",
+   "reference": 163.15417037477198,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b04",
+   "reference": 180.53758239533087,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b05",
+   "reference": 159.1432430664198,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b06",
+   "reference": 155.2553668344221,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b07",
+   "reference": 169.79131354226755,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b08",
+   "reference": 173.93815284166365,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b09",
+   "reference": 155.8479607011978,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b10",
+   "reference": 153.10887763118373,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b11",
+   "reference": 178.81832084226698,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b12",
+   "reference": 163.86484997010604,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b13",
+   "reference": 150.39888033653344,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b14",
+   "reference": 153.66725257878417,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/shot.dat/b15",
+   "reference": 187.38141167996665,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/n",
+   "reference": 113120.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/l2",
+   "reference": 0.49071265520726587,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/maxabs",
+   "reference": 0.18401382863521576,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b00",
+   "reference": 0.09433324327130396,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b01",
+   "reference": 0.012171797432080118,
+   "tolerance": 0.00012267816380181646,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b02",
+   "reference": 0.04720557963741808,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b03",
+   "reference": 0.008013491626902479,
+   "tolerance": 0.00012267816380181646,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b04",
+   "reference": 0.3214488188876816,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b05",
+   "reference": 0.021926743735299462,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b06",
+   "reference": 0.24924183871087496,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b07",
+   "reference": 0.004585627308588055,
+   "tolerance": 0.00012267816380181646,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b08",
+   "reference": 0.057573430183409435,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b09",
+   "reference": 0.03237189703514929,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b10",
+   "reference": 0.16586285962108,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b11",
+   "reference": 0.026580827761874842,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b12",
+   "reference": 0.034971152134132835,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b13",
+   "reference": 0.004984812305322678,
+   "tolerance": 0.00012267816380181646,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b14",
+   "reference": 0.17185005386020377,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/smiled_adcigs.dat/b15",
+   "reference": 0.01211723210539217,
+   "tolerance": 0.00012267816380181646,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/n",
+   "reference": 40401.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/l2",
+   "reference": 3.062776895537416,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/maxabs",
+   "reference": 0.7332146763801575,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b00",
+   "reference": 0.9937896001886432,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b01",
+   "reference": 0.9307249109138733,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b02",
+   "reference": 0.5062482251760528,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b03",
+   "reference": 0.6815337086992423,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b04",
+   "reference": 0.7139713008484306,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b05",
+   "reference": 0.4950661552333574,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b06",
+   "reference": 0.6239525849335374,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b07",
+   "reference": 1.0203887614761604,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b08",
+   "reference": 0.43384731859347847,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b09",
+   "reference": 0.6932848895492207,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b10",
+   "reference": 0.8460999799067274,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b11",
+   "reference": 0.35511746393064014,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b12",
+   "reference": 0.44099099089122484,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b13",
+   "reference": 1.2348967256623162,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b14",
+   "reference": 0.7001777035624774,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti2d_RTM/stkadcigs.dat/b15",
+   "reference": 0.9487106170732205,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/n",
+   "reference": 135992101.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/l2",
+   "reference": 3.5572393740929655,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/maxabs",
+   "reference": 0.005670108832418919,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b00",
+   "reference": 1.1979791810165472,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b01",
+   "reference": 1.085738644156808,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b02",
+   "reference": 0.9607259039731486,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b03",
+   "reference": 0.8472935070687913,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b04",
+   "reference": 0.7567271316662828,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b05",
+   "reference": 0.6954481476269646,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b06",
+   "reference": 0.6771948293628074,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b07",
+   "reference": 0.6901213612010657,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b08",
+   "reference": 0.6899297914097434,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b09",
+   "reference": 0.6806875121486439,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b10",
+   "reference": 0.7024009032218206,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b11",
+   "reference": 0.7664541315393926,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b12",
+   "reference": 0.860218855191783,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b13",
+   "reference": 0.9760925159240742,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b14",
+   "reference": 1.1010369159946012,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_shot_1501_iso_mute.dat/b15",
+   "reference": 1.2176828592331344,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Dfd/waxian_snap.dat/n",
+   "reference": 0.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/n",
+   "reference": 527839065.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/l2",
+   "reference": 5.429425232584024,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/maxabs",
+   "reference": 0.038385409861803055,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b00",
+   "reference": 1.566442687812733,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b01",
+   "reference": 2.1897768618924816,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b02",
+   "reference": 2.165126805322654,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b03",
+   "reference": 2.03542320782808,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b04",
+   "reference": 1.79173219740646,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b05",
+   "reference": 1.785658088597768,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b06",
+   "reference": 1.5031729404988778,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b07",
+   "reference": 1.2032078395343748,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b08",
+   "reference": 0.9349007533983501,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b09",
+   "reference": 0.7693542523238889,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b10",
+   "reference": 0.6642051600203679,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b11",
+   "reference": 0.6068962089329224,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b12",
+   "reference": 0.5253914016585061,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b13",
+   "reference": 0.45249904725597334,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b14",
+   "reference": 0.4372851092029951,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_adcigs.dat/b15",
+   "reference": 0.5877988615031832,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/n",
+   "reference": 8120601.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/l2",
+   "reference": 2980.6957568715497,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/maxabs",
+   "reference": 2979.72021484375,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b00",
+   "reference": 2980.67389429991,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b01",
+   "reference": 7.954754027029578,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b02",
+   "reference": 4.545226034418831,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b03",
+   "reference": 3.429792056200774,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b04",
+   "reference": 2.8441516733211607,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b05",
+   "reference": 2.6115385953903183,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b06",
+   "reference": 2.295261664424198,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b07",
+   "reference": 1.963488142971139,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b08",
+   "reference": 1.6647193040859651,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b09",
+   "reference": 1.4942988089178946,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b10",
+   "reference": 1.3085016438667798,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b11",
+   "reference": 1.1667072836685142,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b12",
+   "reference": 1.006746861660784,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b13",
+   "reference": 0.8581665457039296,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b14",
+   "reference": 0.6975386246780707,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_illumination.dat/b15",
+   "reference": 0.53218221993344,
+   "tolerance": 0.7451739392178874,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/n",
+   "reference": 8120601.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/l2",
+   "reference": 157.82729220635278,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/maxabs",
+   "reference": 0.3031052052974701,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b00",
+   "reference": 36.55487954192664,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b01",
+   "reference": 41.96441456394778,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b02",
+   "reference": 44.434221795575205,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b03",
+   "reference": 45.34522433304854,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b04",
+   "reference": 46.08735304195281,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b05",
+   "reference": 45.92331516906286,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b06",
+   "reference": 43.59642362430996,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b07",
+   "reference": 42.74438814922923,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b08",
+   "reference": 40.588368550754204,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b09",
+   "reference": 42.361075202630296,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b10",
+   "reference": 41.008406875835455,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b11",
+   "reference": 39.70115438733311,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b12",
+   "reference": 35.42832916931148,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b13",
+   "reference": 30.957193052306838,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b14",
+   "reference": 24.940631883690934,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration.dat/b15",
+   "reference": 16.898836849869127,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/n",
+   "reference": 8120601.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/l2",
+   "reference": 96.1033522953918,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/maxabs",
+   "reference": 0.6232779622077942,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b00",
+   "reference": 25.51029297284962,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b01",
+   "reference": 32.11283213525456,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b02",
+   "reference": 31.951480760140864,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b03",
+   "reference": 31.51597009781924,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b04",
+   "reference": 28.858185390479267,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b05",
+   "reference": 28.30939286508313,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b06",
+   "reference": 29.159700276986282,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b07",
+   "reference": 26.217976585663912,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b08",
+   "reference": 21.606705492220716,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b09",
+   "reference": 21.918571891199633,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b10",
+   "reference": 18.702934425218256,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b11",
+   "reference": 17.590218123478255,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b12",
+   "reference": 15.55323496741443,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b13",
+   "reference": 12.903739661352951,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b14",
+   "reference": 12.345758093869154,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_migration_laplace.dat/b15",
+   "reference": 14.159392090702,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/n",
+   "reference": 60641901.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/l2",
+   "reference": 4.478258536482508,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/maxabs",
+   "reference": 0.009667880833148956,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b00",
+   "reference": 0.9113152641289927,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b01",
+   "reference": 0.8630215870632367,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b02",
+   "reference": 0.8460005148597802,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b03",
+   "reference": 0.8774807799133473,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b04",
+   "reference": 0.8888260568865479,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b05",
+   "reference": 0.9291856740916926,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b06",
+   "reference": 0.973174848376225,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b07",
+   "reference": 1.0080726254167054,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b08",
+   "reference": 1.0805542890979076,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b09",
+   "reference": 1.1185398008083924,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b10",
+   "reference": 1.198098699881187,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b11",
+   "reference": 1.259020966274098,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b12",
+   "reference": 1.325066643816772,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b13",
+   "reference": 1.3979345588913614,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b14",
+   "reference": 1.444168575692578,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_shot.dat/b15",
+   "reference": 1.463619560063094,
+   "tolerance": 0.01,
+   "kind": "rel"
+  },
+  {
+   "name": "vti3Drtm/waxian_snap.dat/n",
+   "reference": 0.0,
+   "tolerance": 0.0,
+   "kind": "abs"
+  }
+ ]
+}

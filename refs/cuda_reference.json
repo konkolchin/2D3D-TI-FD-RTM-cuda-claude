@@ -1,0 +1,805 @@
+{
+ "facts": {
+  "host": "kvkol-B650-AORUS-PRO-AX",
+  "date_utc": "2026-12-01T10:31:08Z",
+  "source": "/home/kvkol/2D3D-TI-FD-RTM-cuda-claude-nvidia",
+  "sha": "8ff789ca8fb5acc08a672561722488077b50ae8a",
+  "patches": [
+   {
+    "name": "0001-accept-ns-on-the-command-line.patch",
+    "sha256": "7c291bfa853b45127427bcc39f13d0e3705d0961bc3f45108598e8ea64019b00"
+   },
+   {
+    "name": "0002-add-the-test-cases.patch",
+    "sha256": "ec8b2a1646914c236bc9aa8c18a7cdf22ace1611f9af577f9f7323e78887199c"
+   },
+   {
+    "name": "0003-size-the-smile-buffer-for-every-decimated-column.patch",
+    "sha256": "6681cb7941054a8c05e69c6ad652fd4325b1a299f40bfe6a348b286962ec29d1"
+   }
+  ],
+  "nvcc": "Build cuda_13.2.r13.2/compiler.37953736_0",
+  "gpu": "NVIDIA GeForce RTX 4080, GPU-5646e7a4-53f9-a20a-098e-3d466fdd1136, 595.91.07",
+  "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "cuda_visible_devices": "GPU-5646e7a4-53f9-a20a-098e-3d466fdd1136",
+  "binaries": {
+   "tti2d_acousticFD": "cb6a85335a97b8a455f05ffe37275db3c32c229dee0f295174247e326257373f",
+   "tti2d_acousticRTM": "49441859dda9f45f7320de8baf5e374c9f3d14c8ae27be8286e09718e9915296",
+   "tti2d_elasticFD": "400696fe58776b368086c8af4b4411102ffc14c7eab205cbcf29120ccafe7b15",
+   "vti2d_FD_RTM": "3a8e771cf02caee4268d17be1659fcda7c44d9dfc4f44e443402b6a4ac980bb9",
+   "vti3Dfd": "1117798f6aa3e2a02b224ad1ce805199975415bdfcfa9afad50f9f6d4d4302d9",
+   "vti3Drtm": "ea85fc7aa8aa6e987b13eb57200fc68c37cc402809951c150f7ab532d37bdb63"
+  },
+  "build_log": [
+   {
+    "argv": [
+     "git",
+     "clone",
+     "-q",
+     "--no-checkout",
+     "/home/kvkol/2D3D-TI-FD-RTM-cuda-claude-nvidia",
+     "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/src"
+    ],
+    "cwd": "",
+    "exit": 0,
+    "output": ""
+   },
+   {
+    "argv": [
+     "git",
+     "checkout",
+     "-q",
+     "--detach",
+     "8ff789ca8fb5acc08a672561722488077b50ae8a"
+    ],
+    "cwd": "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/src",
+    "exit": 0,
+    "output": ""
+   },
+   {
+    "argv": [
+     "git",
+     "rev-parse",
+     "HEAD"
+    ],
+    "cwd": "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/src",
+    "exit": 0,
+    "output": "8ff789ca8fb5acc08a672561722488077b50ae8a\n"
+   },
+   {
+    "argv": [
+     "git",
+     "apply",
+     "--whitespace=nowarn",
+     "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/patches/0001-accept-ns-on-the-command-line.patch"
+    ],
+    "cwd": "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/src",
+    "exit": 0,
+    "output": ""
+   },
+   {
+    "argv": [
+     "git",
+     "apply",
+     "--whitespace=nowarn",
+     "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/patches/0002-add-the-test-cases.patch"
+    ],
+    "cwd": "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/src",
+    "exit": 0,
+    "output": ""
+   },
+   {
+    "argv": [
+     "git",
+     "apply",
+     "--whitespace=nowarn",
+     "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/patches/0003-size-the-smile-buffer-for-every-decimated-column.patch"
+    ],
+    "cwd": "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/src",
+    "exit": 0,
+    "output": ""
+   },
+   {
+    "argv": [
+     "make",
+     "NVCC=/usr/local/cuda/bin/nvcc",
+     "all"
+    ],
+    "cwd": "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/src",
+    "exit": 0,
+    "output": "/usr/local/cuda/bin/nvcc -c -o Toa_gpu_2dtti_fd_1orderfunction.o Toa_gpu_2dtti_fd_1orderfunction.cu -Wno-deprecated-gpu-targets\n/usr/local/cuda/bin/nvcc -o tti2d_acousticFD Toa_gpu_2dtti_fd_1orderfunction.o -Wno-deprecated-gpu-targets\n/usr/local/cuda/bin/nvcc -c -o Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.o Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu -Wno-deprecated-gpu-targets\n/usr/local/cuda/bin/nvcc -o tti2d_acousticRTM Toa_gpu_2dtti_rtm_adcigs_1orderfunciton.o -Wno-deprecated-gpu-targets\n/usr/local/cuda/bin/nvcc -c -o Toa_gpu_2dtti_fd_elastic.o Toa_gpu_2dtti_fd_elastic.cu -Wno-deprecated-gpu-targets\n/usr/local/cuda/bin/nvcc -o tti2d_elasticFD Toa_gpu_2dtti_fd_elastic.o -Wno-deprecated-gpu-targets\n/usr/local/cuda/bin/nvcc -c -o Toa_gpu2DvtiFdRtmAdcigsLaplace.o Toa_gpu2DvtiFdRtmAdcigsLaplace.cu -Wno-deprecated-gpu-targets\n/usr/local/cuda/bin/nvcc -o vti2d_FD_RTM Toa_gpu2DvtiFdRtmAdcigsLaplace.o -Wno-deprecated-gpu-targets\n/usr/local/cuda/bin/nvcc -c -o Toa_gpu_3dvti_fd_1orderfunciton.o Toa_gpu_3dvti_fd_1orderfunciton.cu -Wno-deprecated-gpu-targets\n/usr/local/cuda/bin/nvcc -o vti3Dfd Toa_gpu_3dvti_fd_1orderfunciton.o -Wno-deprecated-gpu-targets\n/usr/local/cuda/bin/nvcc -c -o Toa_gpu_3dvti_rtm_adcigs_1orderfunction.o Toa_gpu_3dvti_rtm_adcigs_1orderfunction.cu -Wno-deprecated-gpu-targets\n/usr/local/cuda/bin/nvcc -o vti3Drtm Toa_gpu_3dvti_rtm_adcigs_1orderfunction.o -Wno-deprecated-gpu-targets\nToa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu(797): warning #225-D: the format string ends before this argument\n        printf(\"%.2f (min)\\n\", ns, ((float)(is_t1-is_t0))/60.0/\n                                   ^\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\nToa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu: In function \u2018int main(int, char**)\u2019:\nToa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu:797:8: warning: format \u2018%f\u2019 expects argument of type \u2018double\u2019, but argument 2 has type \u2018int\u2019 [-Wformat=]\n  797 |       printf(\"%.2f (min)\\n\", ns, ((float)(is_t1-is_t0))/60.0/CLOCKS_PER_SEC);\n      |        ^~~~~~~~~~~~~~  ~~\n      |                        |\n      |                        int\nToa_gpu_2dtti_rtm_adcigs_1orderfunciton.cu:797:8: warning: too many arguments for format [-Wformat-extra-args]\nToa_gpu2DvtiFdRtmAdcigsLaplace.cu:52:28: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]\n   52 |         printf(ANSI_YELLOW \"  [Warning]  \"ANSI_RESET \"%s\",message);\n      |                            ^\nToa_gpu2DvtiFdRtmAdcigsLaplace.cu:58:26: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]\n   58 |         printf(ANSI_CYAN \"     [Info]  \"ANSI_RESET \"%s\", message);\n      |                          ^\nToa_gpu2DvtiFdRtmAdcigsLaplace.cu:64:27: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]\n   64 |         printf(ANSI_GREEN \"  [Success]  \"ANSI_RESET \"%s\", message);\n      |                           ^\nToa_gpu2DvtiFdRtmAdcigsLaplace.cu:52:28: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]\n   52 |         printf(ANSI_YELLOW \"  [Warning]  \"ANSI_RESET \"%s\",message);\n      |                            ^\nToa_gpu2DvtiFdRtmAdcigsLaplace.cu:58:26: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]\n   58 |         printf(ANSI_CYAN \"     [Info]  \"ANSI_RESET \"%s\", message);\n      |                          ^\nToa_gpu2DvtiFdRtmAdcigsLaplace.cu:64:27: warning: invalid suffix on literal; C++11 requires a space between literal and string macro [-Wliteral-suffix]\n   64 |         printf(ANSI_GREEN \"  [Success]  \"ANSI_RESET \"%s\", message);\n      |                           ^\n"
+   },
+   {
+    "argv": [
+     "gcc",
+     "-O2",
+     "-o",
+     "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/bin/metrics",
+     "/home/kvkol/aec-refbuild-2d3d-20261201T103005Z/metrics.c",
+     "-lm"
+    ],
+    "cwd": "",
+    "exit": 0,
+    "output": ""
+   }
+  ],
+  "remote_stage": "kvkol@172.19.140.40:~/aec-refbuild-2d3d-20261201T103005Z",
+  "command": "cd aec-refbuild-2d3d-20261201T103005Z && python3 -I refcuda.py --stage . --src /home/kvkol/2D3D-TI-FD-RTM-cuda-claude-nvidia --sha 8ff789ca8fb5acc08a672561722488077b50ae8a --gpu GPU-5646e7a4-53f9-a20a-098e-3d466fdd1136"
+ },
+ "results": [
+  {
+   "id": "tti2d_acousticFD",
+   "argv": [
+    "tti2d_acousticFD"
+   ],
+   "exit": 0,
+   "seconds": 0.218,
+   "outputs": {
+    "thrust_shot_unstable.dat": {
+     "n": 480600,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 3.753305159660086,
+     "maxabs": 0.06550521403551102,
+     "blocks": [
+      5.1080274009454984e-18,
+      1.2373748233540848e-06,
+      0.5937401107068866,
+      1.5842316575475,
+      1.636813696582751,
+      1.6352275824023537,
+      1.546852046120557,
+      1.4832965908294924,
+      1.129433951046071,
+      0.05755827822160817,
+      2.4939219704309577e-09,
+      3.16436590846497e-30,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sha256": "86fca6c06a97a4c650dd7b891b205346525b85e06cd57fca5f2005d99e5fb891"
+    },
+    "thrust_snap_unstable.dat": {
+     "n": 2240000,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 12.865554031897151,
+     "maxabs": 0.38516759872436523,
+     "blocks": [
+      4.6726330724367084,
+      0,
+      4.830625116803641,
+      7.148443817013134e-22,
+      4.789860712295003,
+      1.1981136407409914e-06,
+      4.7279003791807925,
+      0.938719759792946,
+      4.275140332979263,
+      2.276622997377451,
+      3.844273805453625,
+      2.5639603434805767,
+      3.216628319423127,
+      2.626350052162018,
+      2.437095768867945,
+      2.486165777123698
+     ],
+     "sha256": "41e8d1e8e4a4aa5ec4adb311b817941d367e44b820d7b089127621f8858fae2a"
+    }
+   }
+  },
+  {
+   "id": "tti2d_elasticFD",
+   "argv": [
+    "tti2d_elasticFD",
+    "ns=1"
+   ],
+   "exit": 0,
+   "seconds": 0.884,
+   "outputs": {
+    "thrust_shot_stable.dat": {
+     "n": 2489211,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 26590.489932266286,
+     "maxabs": 379.3549499511719,
+     "blocks": [
+      10094.064135857687,
+      10004.505215138195,
+      7522.4983048016375,
+      5000.49535250279,
+      3311.316361385631,
+      2526.63576031799,
+      2147.190102179307,
+      2172.6113147018923,
+      2581.166430493679,
+      2283.7657059364674,
+      2670.4831650216815,
+      3765.5882144958955,
+      5618.921160583897,
+      8541.866919228312,
+      11623.70762910096,
+      11134.006914593097
+     ],
+     "sha256": "0be4da8cae7d8ee0b486aef63e54df347d256c6b25cd4053cd072233fabd7dea"
+    },
+    "thrust_snap_stable.dat": {
+     "n": 5010500,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 52845.365040165554,
+     "maxabs": 885.1434936523438,
+     "blocks": [
+      21275.129845828742,
+      9130.475984246848,
+      20269.430446487273,
+      24285.272690123762,
+      18233.170441821338,
+      21149.99065504206,
+      13644.560108149895,
+      12799.472450690488,
+      10211.130896287721,
+      2305.944814314253,
+      2102.238830141424,
+      1985.1142239763246,
+      994.5977917762528,
+      1907.5873138081618,
+      1875.380894926472,
+      388.1105678910128
+     ],
+     "sha256": "202cbaafefe34090695f32e63547a693e6b5ec3fe394c2856024d51117ad6026"
+    }
+   }
+  },
+  {
+   "id": "tti2d_acousticRTM",
+   "argv": [
+    "tti2d_acousticRTM",
+    "ns=1"
+   ],
+   "exit": 0,
+   "seconds": 4.799,
+   "outputs": {
+    "BP_adcigs.dat": {
+     "n": 66410500,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 0.15997559641363915,
+     "maxabs": 0.049953021109104156,
+     "blocks": [
+      0.0023129739316319507,
+      0.0022929131728195804,
+      0.0017961495641417237,
+      0.004385137317252162,
+      0.007600890058913509,
+      0.012711189199038915,
+      0.02171088436429732,
+      0.06505358599842578,
+      0.14152663247372416,
+      0.0198199287490342,
+      0.013044926015308485,
+      0.003527598987171531,
+      0.005056575027710075,
+      0.001684335250316632,
+      0.0007645211255760215,
+      0.0014924481237570892
+     ],
+     "sha256": "3043107e32530aeeab8d75053eb6143b1b66ee9d8b42e3e6270b3433e96e1e24"
+    },
+    "BP_illumination.dat": {
+     "n": 1021700,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 6625.059127530137,
+     "maxabs": 6541.99755859375,
+     "blocks": [
+      258.52957749727506,
+      258.933673054365,
+      259.4424718131006,
+      260.1242765217415,
+      261.0786311957223,
+      262.4313274464387,
+      264.6576222495847,
+      6547.654556722881,
+      270.6755371106885,
+      263.0687016143208,
+      260.8195783889012,
+      259.4831705193399,
+      258.60368724744217,
+      257.9683560770263,
+      257.5000161232254,
+      257.1664040511493
+     ],
+     "sha256": "06ee4b0467c0a1cd755ef17950fac913a9c0462c258ed389f4f132df8960e166"
+    },
+    "BP_migration.dat": {
+     "n": 1021700,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 0.24292804345752875,
+     "maxabs": 0.10926349461078644,
+     "blocks": [
+      0.015189334601977753,
+      0.004453433879370664,
+      0.007840570874968072,
+      0.024231479725256598,
+      0.036207695764647815,
+      0.029381667565972963,
+      0.026855660559198306,
+      0.12901901847149466,
+      0.18877035257510016,
+      0.032246069306755124,
+      0.035967995142763866,
+      0.019125987254651824,
+      0.006690778611743783,
+      0.004091477135945336,
+      0.0034431318663242644,
+      0.012904108031584012
+     ],
+     "sha256": "e48534466eb1f85cf8838ad77b63711455d12391a242f046fd4961b6c80352c9"
+    },
+    "BP_shot_cal.dat": {
+     "n": 15301700,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 0.6494566874757297,
+     "maxabs": 0.005502358078956604,
+     "blocks": [
+      0.2735831536741107,
+      0.21706060478496517,
+      0.17513209419252912,
+      0.14547774805401428,
+      0.12410643044185088,
+      0.10999499939233895,
+      0.1010256450762052,
+      0.09961123774290481,
+      0.10143529422415203,
+      0.10223302717487094,
+      0.10858120113122251,
+      0.12095515563703364,
+      0.1395250864205655,
+      0.16664566385385865,
+      0.20264426227619153,
+      0.25475982383928103
+     ],
+     "sha256": "549b0a77e11d16770c94c88b72a571d82f4d8b088cbf27a210fffc2a5e245f1b"
+    },
+    "BP_snap.dat": {
+     "n": 0,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 0.0,
+     "maxabs": 0.0,
+     "blocks": [],
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "id": "vti2d_FD",
+   "argv": [
+    "vti2d_FD_RTM",
+    "kind=1"
+   ],
+   "exit": 0,
+   "seconds": 0.404,
+   "outputs": {
+    "illumination.dat": {
+     "n": 40401,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 71163769.19965196,
+     "maxabs": 30223204,
+     "blocks": [
+      4112777.3133558137,
+      30903128.999912098,
+      4725000.147464875,
+      4890143.188605421,
+      31014959.57792449,
+      5482348.394804204,
+      5013777.928115497,
+      31023703.018090505,
+      5842030.023633173,
+      5083771.5218117805,
+      6214701.094798079,
+      30876346.995177858,
+      4790177.746127157,
+      4882866.206290509,
+      30877188.661549877,
+      3794508.540307407
+     ],
+     "sha256": "fa82acbc5105611b811b580a1a35684c2333457144a49f476d0abc5d5158059b"
+    },
+    "shot.dat": {
+     "n": 2011005,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 664.6511778071417,
+     "maxabs": 5.310378074645996,
+     "blocks": [
+      189.70816145901392,
+      160.43187527520945,
+      156.21236762011102,
+      163.15417037477198,
+      180.53758239533087,
+      159.1432430664198,
+      155.2553668344221,
+      169.79131354226755,
+      173.93815284166365,
+      155.8479607011978,
+      153.10887763118373,
+      178.81832084226698,
+      163.86484997010604,
+      150.39888033653344,
+      153.66725257878417,
+      187.38141167996665
+     ],
+     "sha256": "d427b293f4098c79592d5e5701bd58993d5b381f1b7cfc219943702840059123"
+    }
+   }
+  },
+  {
+   "id": "vti2d_RTM",
+   "argv": [
+    "vti2d_FD_RTM",
+    "kind=2"
+   ],
+   "exit": 0,
+   "seconds": 0.755,
+   "outputs": {
+    "adcigs.dat": {
+     "n": 2828070,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 1.8248782834160895,
+     "maxabs": 0.18401382863521576,
+     "blocks": [
+      0.557827656950963,
+      0.5186159624076672,
+      0.4289059722887391,
+      0.512500206603938,
+      0.4803828460594111,
+      0.3390699019401698,
+      0.38926481087112536,
+      0.4330389999463184,
+      0.35936652321819923,
+      0.4292663247474755,
+      0.5652745768110632,
+      0.23062333637992113,
+      0.3869253602547193,
+      0.5707751359240998,
+      0.6323849244151492,
+      0.23895871738035296
+     ],
+     "sha256": "0dfc0bcce856a33a5c3de020febd77e8f9571348e3de406f4814f73622222120"
+    },
+    "illumination.dat": {
+     "n": 40401,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 71163769.19965196,
+     "maxabs": 30223204,
+     "blocks": [
+      4112777.3133558137,
+      30903128.999912098,
+      4725000.147464875,
+      4890143.188605421,
+      31014959.57792449,
+      5482348.394804204,
+      5013777.928115497,
+      31023703.018090505,
+      5842030.023633173,
+      5083771.5218117805,
+      6214701.094798079,
+      30876346.995177858,
+      4790177.746127157,
+      4882866.206290509,
+      30877188.661549877,
+      3794508.540307407
+     ],
+     "sha256": "fa82acbc5105611b811b580a1a35684c2333457144a49f476d0abc5d5158059b"
+    },
+    "migration.dat": {
+     "n": 40401,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 1.7807646229348395,
+     "maxabs": 0.4664313793182373,
+     "blocks": [
+      0.40013351214998605,
+      0.7770411967690927,
+      0.3384889692258659,
+      0.12962493642673936,
+      0.6610405232213803,
+      0.20385314530947538,
+      0.12481912922945303,
+      0.5092275480528823,
+      0.3902019195887894,
+      0.12509742045490124,
+      0.47910560349178033,
+      0.33899828577175467,
+      0.09232623616735051,
+      0.498120095011094,
+      0.8618547461941193,
+      0.10301413372740177
+     ],
+     "sha256": "4de33507938628d063d0294982c74e08f4cd22e5a53d63966e0facb8eb29b14e"
+    },
+    "shot.dat": {
+     "n": 2011005,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 664.6511778071417,
+     "maxabs": 5.310378074645996,
+     "blocks": [
+      189.70816145901392,
+      160.43187527520945,
+      156.21236762011102,
+      163.15417037477198,
+      180.53758239533087,
+      159.1432430664198,
+      155.2553668344221,
+      169.79131354226755,
+      173.93815284166365,
+      155.8479607011978,
+      153.10887763118373,
+      178.81832084226698,
+      163.86484997010604,
+      150.39888033653344,
+      153.66725257878417,
+      187.38141167996665
+     ],
+     "sha256": "d427b293f4098c79592d5e5701bd58993d5b381f1b7cfc219943702840059123"
+    },
+    "smiled_adcigs.dat": {
+     "n": 113120,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 0.49071265520726587,
+     "maxabs": 0.18401382863521576,
+     "blocks": [
+      0.09433324327130396,
+      0.012171797432080118,
+      0.04720557963741808,
+      0.008013491626902479,
+      0.3214488188876816,
+      0.021926743735299462,
+      0.24924183871087496,
+      0.004585627308588055,
+      0.057573430183409435,
+      0.03237189703514929,
+      0.16586285962108,
+      0.026580827761874842,
+      0.034971152134132835,
+      0.004984812305322678,
+      0.17185005386020377,
+      0.01211723210539217
+     ],
+     "sha256": "06c2fde6677fa615831742d44971233ae814cb28d629e9c08a4e1cf314c7cc98"
+    },
+    "stkadcigs.dat": {
+     "n": 40401,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 3.062776895537416,
+     "maxabs": 0.7332146763801575,
+     "blocks": [
+      0.9937896001886432,
+      0.9307249109138733,
+      0.5062482251760528,
+      0.6815337086992423,
+      0.7139713008484306,
+      0.4950661552333574,
+      0.6239525849335374,
+      1.0203887614761604,
+      0.43384731859347847,
+      0.6932848895492207,
+      0.8460999799067274,
+      0.35511746393064014,
+      0.44099099089122484,
+      1.2348967256623162,
+      0.7001777035624774,
+      0.9487106170732205
+     ],
+     "sha256": "22bc074733a83508a2824a89ea74f686fac24923184bff3526621393650decf5"
+    }
+   }
+  },
+  {
+   "id": "vti3Dfd",
+   "argv": [
+    "vti3Dfd"
+   ],
+   "exit": 0,
+   "seconds": 18.729,
+   "outputs": {
+    "waxian_shot_1501_iso_mute.dat": {
+     "n": 135992101,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 3.5572393740929655,
+     "maxabs": 0.005670108832418919,
+     "blocks": [
+      1.1979791810165472,
+      1.085738644156808,
+      0.9607259039731486,
+      0.8472935070687913,
+      0.7567271316662828,
+      0.6954481476269646,
+      0.6771948293628074,
+      0.6901213612010657,
+      0.6899297914097434,
+      0.6806875121486439,
+      0.7024009032218206,
+      0.7664541315393926,
+      0.860218855191783,
+      0.9760925159240742,
+      1.1010369159946012,
+      1.2176828592331344
+     ],
+     "sha256": "594d4e88b82b3bc9ce004ac06e15c516f17b5947d8bf5aef6222d6d6304bf795"
+    },
+    "waxian_snap.dat": {
+     "n": 0,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 0.0,
+     "maxabs": 0.0,
+     "blocks": [],
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  },
+  {
+   "id": "vti3Drtm",
+   "argv": [
+    "vti3Drtm",
+    "ns=1"
+   ],
+   "exit": 0,
+   "seconds": 27.755,
+   "outputs": {
+    "waxian_adcigs.dat": {
+     "n": 527839065,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 5.429425232584024,
+     "maxabs": 0.038385409861803055,
+     "blocks": [
+      1.566442687812733,
+      2.1897768618924816,
+      2.165126805322654,
+      2.03542320782808,
+      1.79173219740646,
+      1.785658088597768,
+      1.5031729404988778,
+      1.2032078395343748,
+      0.9349007533983501,
+      0.7693542523238889,
+      0.6642051600203679,
+      0.6068962089329224,
+      0.5253914016585061,
+      0.45249904725597334,
+      0.4372851092029951,
+      0.5877988615031832
+     ],
+     "sha256": "e1e34962a32424eba944d1fc409f0439cfba25781d9caef66486115cb5e0746a"
+    },
+    "waxian_illumination.dat": {
+     "n": 8120601,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 2980.6957568715497,
+     "maxabs": 2979.72021484375,
+     "blocks": [
+      2980.67389429991,
+      7.954754027029578,
+      4.545226034418831,
+      3.429792056200774,
+      2.8441516733211607,
+      2.6115385953903183,
+      2.295261664424198,
+      1.963488142971139,
+      1.6647193040859651,
+      1.4942988089178946,
+      1.3085016438667798,
+      1.1667072836685142,
+      1.006746861660784,
+      0.8581665457039296,
+      0.6975386246780707,
+      0.53218221993344
+     ],
+     "sha256": "9cb72c644fa1ce0024f81227d9cb42753f10c358212b83c0c38d41a63ec41c17"
+    },
+    "waxian_migration.dat": {
+     "n": 8120601,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 157.82729220635278,
+     "maxabs": 0.3031052052974701,
+     "blocks": [
+      36.55487954192664,
+      41.96441456394778,
+      44.434221795575205,
+      45.34522433304854,
+      46.08735304195281,
+      45.92331516906286,
+      43.59642362430996,
+      42.74438814922923,
+      40.588368550754204,
+      42.361075202630296,
+      41.008406875835455,
+      39.70115438733311,
+      35.42832916931148,
+      30.957193052306838,
+      24.940631883690934,
+      16.898836849869127
+     ],
+     "sha256": "0ceaae20a76c56ae524a334c5dff83097a4ea274aa4d11ef7d9692298869bf0e"
+    },
+    "waxian_migration_laplace.dat": {
+     "n": 8120601,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 96.1033522953918,
+     "maxabs": 0.6232779622077942,
+     "blocks": [
+      25.51029297284962,
+      32.11283213525456,
+      31.951480760140864,
+      31.51597009781924,
+      28.858185390479267,
+      28.30939286508313,
+      29.159700276986282,
+      26.217976585663912,
+      21.606705492220716,
+      21.918571891199633,
+      18.702934425218256,
+      17.590218123478255,
+      15.55323496741443,
+      12.903739661352951,
+      12.345758093869154,
+      14.159392090702
+     ],
+     "sha256": "e9088d8c49fcf3067a9e188d53f22abf87d0cb79eb6196a409e195d1f7691d94"
+    },
+    "waxian_shot.dat": {
+     "n": 60641901,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 4.478258536482508,
+     "maxabs": 0.009667880833148956,
+     "blocks": [
+      0.9113152641289927,
+      0.8630215870632367,
+      0.8460005148597802,
+      0.8774807799133473,
+      0.8888260568865479,
+      0.9291856740916926,
+      0.973174848376225,
+      1.0080726254167054,
+      1.0805542890979076,
+      1.1185398008083924,
+      1.198098699881187,
+      1.259020966274098,
+      1.325066643816772,
+      1.3979345588913614,
+      1.444168575692578,
+      1.463619560063094
+     ],
+     "sha256": "171b2a48f4e8ef8993e57ff72af63572a9cd3dc6ddfd67873fddbb918cc28a58"
+    },
+    "waxian_snap.dat": {
+     "n": 0,
+     "finite": true,
+     "nonfinite": 0,
+     "l2": 0.0,
+     "maxabs": 0.0,
+     "blocks": [],
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   }
+  }
+ ]
+}

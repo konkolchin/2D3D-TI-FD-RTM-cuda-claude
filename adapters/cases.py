@@ -194,7 +194,12 @@ def run_case(case, bindir, workdir, staged, metrics_bin, env, timeout=1800, wrap
     for p in sorted(d.glob("*.dat")):
         if p.name in names:
             continue
-        m = measure(metrics_bin, p)
+        if p.stat().st_size == 0:
+            # Upstream opens some outputs and never writes them (tti2d_acousticRTM's BP_snap.dat:
+            # its snapshot code is commented out). Judged by its length alone, exactly.
+            m = {"n": 0, "finite": True, "nonfinite": 0, "l2": 0.0, "maxabs": 0.0, "blocks": []}
+        else:
+            m = measure(metrics_bin, p)
         if not m["finite"]:
             raise RunFailed("%s: %s holds %d non-finite values" % (case["id"], p.name, m["nonfinite"]))
         m["sha256"] = sha256(p)
@@ -212,6 +217,8 @@ def metric_values(results):
         for fname, m in sorted(res["outputs"].items()):
             base = "%s/%s" % (res["id"], fname)
             out.append((base + "/n", float(m["n"])))
+            if m["n"] == 0:
+                continue
             out.append((base + "/l2", m["l2"]))
             out.append((base + "/maxabs", m["maxabs"]))
             for i, b in enumerate(m["blocks"]):
@@ -231,6 +238,8 @@ def expected_metrics(results):
         for fname, m in sorted(res["outputs"].items()):
             base = "%s/%s" % (res["id"], fname)
             ms.append({"name": base + "/n", "reference": float(m["n"]), "tolerance": 0.0, "kind": "abs"})
+            if m["n"] == 0:          # an empty output: its length is the whole check
+                continue
             ms.append({"name": base + "/l2", "reference": m["l2"], "tolerance": REL_TOL, "kind": "rel"})
             ms.append({"name": base + "/maxabs", "reference": m["maxabs"], "tolerance": REL_TOL, "kind": "rel"})
             rms = m["l2"] / math.sqrt(NBLOCKS)

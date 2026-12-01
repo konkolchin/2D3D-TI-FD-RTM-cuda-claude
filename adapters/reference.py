@@ -7,8 +7,10 @@
 TREE is the materialised library ({tree:2d3d-ti-fd-rtm}); `build` does not read it.
 
 build -- the frozen reference, by an independent path: the ORIGINAL CUDA code at the
-  pinned commit, plus only patches 0001 (ns= on the command line) and 0002 (tests/cases.json,
-  the case list), both the owner's decisions of 30 November 2026, built with nvcc and run on the owner's RTX 4080 host over ssh
+  pinned commit, plus only patches 0001 (ns= on the command line), 0002 (tests/cases.json,
+  the case list), both the owner's decisions of 30 November 2026, and 0003 (vti2d_FD_RTM's
+  adcigs_smiled buffer one column too small: upstream aborts in kind=2; the owner's decision
+  of 1 December 2026), built with nvcc and run on the owner's RTX 4080 host over ssh
   (refcuda.py). Nothing runs on the AMD card. It writes into DIR:
     expected.json        every metric of every case, at the owner's 1% (cases.expected_metrics)
     cuda_reference.json  the CUDA host's facts, the build log and every measured value
